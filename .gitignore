@@ -1,0 +1,26 @@
+# Secrets — never commit (this repository is public)
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+secrets/
+credentials/
+
+# Dependencies / build output (none today; kept as a guard)
+node_modules/
+dist/
+.cache/
+
+# Local tooling / OS / temporary
+.vscode/
+.idea/
+*.log
+logs/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*~
