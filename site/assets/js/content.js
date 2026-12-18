@@ -114,14 +114,14 @@ window.PIVA_CONTENT = {
   megaMenu: [
     { id: "solucoes", label: "Soluções", columns: [
       { heading: "Presença digital", items: [
-        { title: "Sites & Landing Pages", text: "Presença profissional, responsiva e feita para facilitar o contato.", href: "index.html#solucoes" }
+        { title: "Sites & Landing Pages", text: "Presença profissional, responsiva e feita para facilitar o contato.", href: "./#solucoes" }
       ]},
       { heading: "Quando precisar", items: [
-        { title: "Sistemas Web", text: "Soluções sob escopo para organizar processos e operações.", href: "index.html#solucoes" },
-        { title: "Automações", text: "Automação e integração entre ferramentas para tarefas repetitivas.", href: "index.html#solucoes" }
+        { title: "Sistemas Web", text: "Soluções sob escopo para organizar processos e operações.", href: "./#solucoes" },
+        { title: "Automações", text: "Automação e integração entre ferramentas para tarefas repetitivas.", href: "./#solucoes" }
       ]},
       { heading: "Serviço complementar", items: [
-        { title: "Computer Performance", text: "Formatação, otimização e configuração — parte lógica (software).", href: "index.html#performance" }
+        { title: "Computer Performance", text: "Formatação, otimização e configuração — parte lógica (software).", href: "./#performance" }
       ]}
     ], proposedTexts: true },
     { id: "produtos", label: "Produtos", proposed: true, columns: [
@@ -133,8 +133,8 @@ window.PIVA_CONTENT = {
         { title: "Catálogo de produtos", text: "Todos os produtos PIVA em um só lugar.", href: "produtos.html#catalogo" }
       ]}
     ]},
-    { id: "processo", label: "Como trabalhamos", href: "index.html#processo" },
-    { id: "faq", label: "FAQ", href: "index.html#faq" }
+    { id: "processo", label: "Como trabalhamos", href: "./#processo" },
+    { id: "faq", label: "FAQ", href: "./#faq" }
   ],
 
   products: {

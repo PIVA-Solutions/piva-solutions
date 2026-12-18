@@ -66,12 +66,12 @@
   }
 
   function header() {
-    const brand = h("a", { class: "brand", href: "index.html", "aria-label": "PIVA Solutions, início" },
+    const brand = h("a", { class: "brand", href: "./", "aria-label": "PIVA Solutions, início" },
       h("img", { class: "brand__mark", src: "assets/img/symbol-piva-64.png", width: "64", height: "64", alt: "" }),
       h("span", { class: "brand__name" }, "PIVA", h("span", { class: "brand__sub", text: " Solutions" })));
 
     const items = C.megaMenu.slice();
-    items.splice(2, 0, { id: "projetos", label: "Projetos", href: "index.html#projetos", proposed: true });
+    items.splice(2, 0, { id: "projetos", label: "Projetos", href: "./#projetos", proposed: true });
     const list = h("ul", { class: "nav__list" });
     for (const item of items) {
       const li = h("li", { class: "nav__item" });
