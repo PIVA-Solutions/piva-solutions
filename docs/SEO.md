@@ -40,9 +40,15 @@ Volume de todas as consultas **NÃO MEDIDO**. São hipóteses para acompanhar no
 
 A vitrine em /#projetos, a apresentação do processo e o contato na home atendem ao MVP. Adiar /portfolio, /sobre e /contato até existir conteúdo adicional útil.
 
+## Revisão comercial de 18/12/2026
+
+A propriedade foi verificada por DNS. O Search Console registrou sucesso no sitemap de produção com três URLs, Home e Produtos indexados e Privacidade descoberta, com teste ao vivo positivo e indexação ainda sem confirmação.
+
+A primeira página comercial, /criacao-de-sites/, entrou na branch com HTML estático, Service, exemplos do portfólio, comparação de formatos e pedido de orçamento. A home passou a representar a oferta geral. Depois da publicação aprovada, verificar a quarta URL no sitemap e inspecioná-la no Search Console. Comparar impressões e cliques sem marca por página, especialmente para criação de sites profissionais e sites para pequenas empresas. Não enviar a prévia ao Google.
+
 ## Operador
 
-1. Conferir se já existe propriedade de domínio pivasolutions.com.br no [Search Console](https://search.google.com/search-console/). Se necessário, criar a propriedade, copiar o TXT fornecido para o DNS da raiz, preservar os demais registros, verificar e manter o TXT. [Guia do Google](https://support.google.com/webmasters/answer/9008080?hl=pt-BR).
+1. Verificação já realizada. Para referência, conferir se já existe propriedade de domínio pivasolutions.com.br no [Search Console](https://search.google.com/search-console/). Se necessário, criar a propriedade, copiar o TXT fornecido para o DNS da raiz, preservar os demais registros, verificar e manter o TXT. [Guia do Google](https://support.google.com/webmasters/answer/9008080?hl=pt-BR).
 2. Após revisão e publicação pela PIVA, enviar https://pivasolutions.com.br/sitemap.xml. Inspecionar as três URLs, testar ao vivo e conferir HTML renderizado, links, canonical declarada e selecionada quando disponível. Validar a home no [Schema Markup Validator](https://validator.schema.org/). Solicitar indexação das páginas atualizadas conforme necessário.
 3. Acompanhar indexação, impressões, cliques e consultas sem marca por página. Priorizar a primeira página comercial com base em demanda e exemplos reais.
 4. Perfil da Empresa **NÃO CONFIRMADO**. Verificar se há atendimento presencial regular em local próprio ou no endereço dos clientes. Se a operação for exclusivamente online, não é elegível. Se houver visitas ao cliente sem atendimento na sede, ocultar o endereço e informar a área real. Usar nome, categoria, telefone, site e horários verificáveis. [Elegibilidade](https://support.google.com/business/answer/13763036?hl=pt-BR) e [diretrizes](https://support.google.com/business/answer/3038177?hl=pt-BR).
