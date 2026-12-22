@@ -2,7 +2,7 @@ const WA = "https://wa.me/5511912418550";
 const MSG_DIGITAL = "?text=Ol%C3%A1%2C%20PIVA%21%20Quero%20conversar%20sobre%20a%20presen%C3%A7a%20digital%20do%20meu%20neg%C3%B3cio.";
 const MSG_PERF = "?text=Ol%C3%A1%2C%20PIVA%21%20Quero%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20de%20Computer%20Performance.";
 
-window.PIVA_CONTENT = {
+module.exports = {
   links: {
     whatsapp: WA + MSG_DIGITAL,
     whatsappPerf: WA + MSG_PERF,
@@ -14,9 +14,9 @@ window.PIVA_CONTENT = {
 
   hero: {
     eyebrow: "Soluções digitais para pequenos negócios",
-    title: "Seu negócio já funciona.",
-    titleAccent: "Sua presença digital também deveria.",
-    lead: "Criamos sites e landing pages sob medida para o seu negócio — e sistemas e automações quando a sua operação precisar.",
+    title: "Criação de sites,",
+    titleAccent: "sistemas e automações",
+    lead: "Seu negócio já funciona. Sua presença digital também deveria. De São Paulo, atendemos empresas de todo o Brasil com sites, landing pages e sistemas sob medida.",
     proof: ["Escopo claro antes de começar", "Feito sob medida", "Suporte durante o projeto"]
   },
 
@@ -147,8 +147,8 @@ window.PIVA_CONTENT = {
     page: {
       label: "Produtos",
       title: "Produtos PIVA",
-      titleAccent: "Plataformas prontas para crescer com o seu segmento.",
-      lead: "Além de projetos sob medida, a PIVA desenvolve plataformas para segmentos específicos.",
+      titleAccent: "Estoque e agendamento online",
+      lead: "Conheça o PIVA Motors para apresentar veículos em estoque e o PIVA Agenda para reservar horários no site da sua empresa.",
       proposed: true
     },
     catalog: [
@@ -186,13 +186,13 @@ window.PIVA_CONTENT = {
     lead: "Sites, landing pages e plataformas: clique para visitar cada um.",
     items: [
       { id: "karen", name: "Karen Mathias", kind: "Portfólio", group: "clientes", status: "No ar",
-        text: "Portfólio de social media, design e vídeos, com cases em carrossel e vídeos.",
+        text: "Quem procura uma profissional de social media pode comparar projetos de design e assistir aos vídeos no próprio portfólio.",
         url: "https://karenmathias.com.br", host: "karenmathias.com.br" },
       { id: "rg", name: "RG Performance", kind: "Landing page", group: "clientes", status: "No ar",
         text: "Página de venda do programa de treino baseado nos métodos que Renan Guedes usa como jogador profissional.",
         url: "https://renanguedes.com.br", host: "renanguedes.com.br" },
       { id: "delicatto", name: "Espaço Delicatto", kind: "Site + agenda", group: "clientes", status: "Em homologação",
-        text: "Depilação e cuidados com a pele em Itaquera (SP): serviços, valores e agendamento online.",
+        text: "Em Itaquera, São Paulo, a cliente consulta os valores dos serviços de depilação e escolhe um horário sem sair do site. Demonstração com horários fictícios.",
         url: "https://delicatto.pivasolutions.com.br", host: "delicatto.pivasolutions.com.br" },
       { id: "fabiano", name: "Fabiano", kind: "Página de evento", group: "clientes", status: "Em homologação",
         text: "Inscrição para um evento ao vivo sobre carreira no futebol, com quiz e painel de inscritos.",

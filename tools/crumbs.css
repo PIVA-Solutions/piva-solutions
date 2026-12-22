@@ -1,0 +1,4 @@
+.crumbs { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem .65rem; margin-bottom:1.35rem; font-size:.9rem; line-height:1.5; color:var(--muted); }
+.crumbs a { color:var(--accent-hi,#64ddff); text-decoration:underline; text-underline-offset:.18em; }
+.crumbs a:hover { color: white; }
+.crumbs [aria-hidden] { opacity:.65; }
