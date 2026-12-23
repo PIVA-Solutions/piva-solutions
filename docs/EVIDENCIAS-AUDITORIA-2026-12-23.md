@@ -2,7 +2,15 @@
 
 Base: `main` em `8e535d0`. Branch: `auditoria/2026-12-23`. Prévia: repositório `piva-solutions-staging`, commit `be8bbc9`. Nada foi publicado em produção.
 
-## O que mudou
+## Revisão de SEO em prévia isolada
+
+A branch `seo/auditoria-2026-12-23` parte de `d1dd8dc`. O endereço público de staging indicado acima é da revisão anterior. A retirada do serviço foi validada em ambiente separado, sem atualizar aquele endereço.
+
+- **P9** — Início perdeu a seção, o botão e a mensagem do serviço Computer Performance. Início, Produtos, Criação de sites, Landing pages, Sistemas, Automações, Revendas, Agenda, Barbearias e Estética perderam a oferta no menu e no rodapé. RG Performance foi preservado. Privacidade e 404 permanecem iguais à revisão anterior.
+- **Validação** — build e testes passaram. Em servidor local de prévia, 12 arquivos HTML com HTTP 200, noindex, zero chamadas ao Umami e sem rolagem lateral a 320 e 1366 px. Imagens decodificadas, links internos conferidos e 37 ocorrências de capturas com descrição. Imagem de compartilhamento de 53.603 bytes e ícone com HTTP 200.
+- **Comparação com 8e535d0** — permanecem válidas as 11 linhas abaixo, inclusive as descrições. A 404 continua com noindex e sem canônica. Sitemap e robots de produção preservados. Sem alteração nos sites de terceiros ou publicação em produção.
+
+## O que mudou na etapa anterior
 
 | Item | Mudança |
 |---|---|
@@ -63,7 +71,7 @@ Texto visível: **Desenvolvido por PIVA Solutions**
 <a href="https://pivasolutions.com.br/" target="_blank" rel="noopener">Desenvolvido por PIVA Solutions</a>
 ```
 
-O link não leva `nofollow`. Cada site é alterado no próprio repositório, com publicação aprovada lá.
+Exemplo para crédito editorial voluntário, sujeito à autorização específica de cada cliente. Não exigir o link nem distribuí-lo em massa. Se for contrapartida comercial, usar rel="sponsored noopener". Cada site depende de aprovação no próprio repositório. [Orientação do Google](https://developers.google.com/search/docs/essentials/spam-policies?hl=pt-br).
 
 ## O que ficou de fora
 
