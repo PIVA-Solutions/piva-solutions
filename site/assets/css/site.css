@@ -682,3 +682,10 @@ body.show-proposed [data-proposed] { outline: 0; }
   .wf--card, .term__line { opacity:1; transform:none; }
   .term__txt::after { content:attr(data-type); }
 }
+
+/* Auditoria 23/12: em telas estreitas, botão longo quebra linha em vez de alargar a coluna */
+.finish__inner { grid-template-columns: minmax(0, 1fr); }
+.finish__inner > * { max-width: 100%; }
+@media (max-width: 30rem) {
+  .btn { white-space: normal; text-align: center; line-height: 1.25; }
+}

@@ -78,3 +78,26 @@ Exemplo para crédito editorial voluntário, sujeito à autorização específic
 - Prévia real do link no WhatsApp: só dá para testar depois da publicação, porque o endereço da imagem é o de produção.
 - Leitor de tela, Safari, Firefox e aparelho real não foram testados.
 - Conteúdo que depende de decisão da PIVA não foi alterado nesta rodada.
+
+## Rodada 2 — Frontend (23/12/2026)
+
+Branch `front/auditoria-2026-12-23`, criada a partir de `seo/auditoria-2026-12-23` (`0792e77`). Nada foi publicado.
+
+| Item | Situação |
+|---|---|
+| 1. Fabiano na vitrine | Pergunta feita ao Paulo: tirar o cartão ou manter sem citar o evento. Nada mudou até ele responder. |
+| 2. Atendimento presencial | Aguardando. A especificação do SEO (`ESPECIFICACAO-PARA-FRONT-E-BACK.md`) ainda não existe, e o texto só entra depois da aprovação do Paulo. |
+| 3. Imagem de compartilhamento | A arte não cita o Computer Performance. Ela foi mostrada ao Paulo e aguarda aprovação. Nenhuma sobra do Computer Performance no texto visível das 12 páginas: `npm test` já confere isso. |
+| 4. Prova de cliente | Espaço projetado em `docs/propostas/depoimento.html`, fora de `site/`, com prints de 320 e 1366 px. Só lugares vazios marcados, sem frase, nome ou número. |
+| 5. Conferência visual | Veja abaixo. |
+
+### Conferência visual (local, Chrome, 320, 768 e 1366 px, 12 páginas incluindo o 404)
+
+- Nenhuma rolagem lateral, nenhuma imagem quebrada e nenhum erro de JavaScript. O único 404 é o da página inexistente, que é o esperado.
+- Rodapé e menu sem item vazio onde saiu o Computer Performance.
+- Foco visível nos 8 primeiros elementos de cada página. A vitrine tem foco de 3 px e anda pelo teclado: as setas levam do projeto 1 ao 3 de 8.
+- Com "reduzir movimento", nenhuma animação infinita fica rodando.
+- **Corrigido:** em `/piva-agenda/` em 320 px, o botão "Pedir demonstração pelo WhatsApp" não quebrava linha. Ele alargava a coluna e cortava o título e o texto do contato. Agora os botões quebram linha em telas de até 480 px, e a coluna do contato não passa da tela (`site/assets/css/site.css`).
+- **Para o Backend:** o `site.css` continua com `?v=2.0.0` em todas as páginas. Para quem já visitou o site, o cache pode segurar a versão antiga até a versão subir.
+
+Não testado: aparelho real, Safari, Firefox e leitor de tela.

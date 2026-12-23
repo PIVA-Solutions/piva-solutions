@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PROPOSTA · Espaço de depoimento · PIVA Solutions</title>
+<link rel="stylesheet" href="../../site/assets/css/site.css">
+<style>
+  /* Proposta de layout. Fica fora de site/ de propósito: nada aqui é publicado. */
+  .aviso { position: sticky; top: 0; z-index: 9; padding: .6rem 1rem; background: #facc15; color: #111; font: 700 .9rem/1.3 system-ui, sans-serif; text-align: center; }
+  .proof__grid { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+  @media (min-width: 64rem) { .proof__grid { grid-template-columns: 1.35fr 1fr; align-items: stretch; } }
+  .quote { position: relative; margin: 0; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: 24px; border: 1px solid var(--line-2); background: linear-gradient(160deg, rgb(34 211 238 / .07), rgb(255 255 255 / .02) 45%); }
+  .quote__mark { font: 700 4.5rem/.6 var(--f-display); color: var(--accent); opacity: .5; }
+  .quote__text { margin: 1rem 0 0; font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.5; color: var(--text); }
+  .quote__who { display: flex; align-items: center; gap: .9rem; margin-top: 1.75rem; }
+  .quote__avatar { width: 3rem; height: 3rem; border-radius: 50%; border: 1px dashed var(--line-2); display: grid; place-items: center; font: 600 .7rem/1 var(--f-mono); color: var(--dim); }
+  .quote__name { font-weight: 700; }
+  .quote__role { color: var(--muted); font-size: .92rem; }
+  .about { padding: clamp(1.5rem, 4vw, 2.25rem); border-radius: 24px; border: 1px solid var(--line); background: rgb(255 255 255 / .02); }
+  .about p { margin-top: .75rem; color: var(--muted); }
+  .ph { display: inline; padding: .05rem .35rem; border-radius: 6px; background: rgb(250 204 21 / .16); outline: 1px dashed #facc15; color: #fde68a; }
+  .tag-ex { display: inline-block; margin-bottom: .8rem; padding: .2rem .6rem; border-radius: 999px; background: #facc15; color: #111; font: 700 .72rem/1.2 system-ui, sans-serif; letter-spacing: .08em; }
+</style>
+</head>
+<body>
+<p class="aviso">PROPOSTA DE LAYOUT — os textos marcados em amarelo são lugares vazios. Nada aqui vai para o site sem o texto real enviado pelo Paulo, com autorização do cliente.</p>
+
+<main>
+  <section class="scene" aria-labelledby="proof-title">
+    <div class="wrap">
+      <p class="km"><span class="km__n" aria-hidden="true">03b</span><span class="km__t">Quem já trabalhou com a PIVA</span></p>
+      <h2 class="title" id="proof-title">O que dizem <span class="title__accent">os clientes.</span></h2>
+      <p class="intro">Entra logo depois da vitrine de projetos, na página inicial, antes de “Como trabalhamos”.</p>
+
+      <div class="proof__grid">
+        <figure class="quote">
+          <span class="tag-ex">EXEMPLO</span>
+          <div class="quote__mark" aria-hidden="true">“</div>
+          <blockquote class="quote__text"><span class="ph">[Depoimento real do cliente, com autorização por escrito. De 1 a 3 frases.]</span></blockquote>
+          <figcaption class="quote__who">
+            <span class="quote__avatar" aria-hidden="true">foto?</span>
+            <span><span class="quote__name"><span class="ph">[Nome, como o cliente autorizar]</span></span><br>
+            <span class="quote__role"><span class="ph">[Empresa · projeto feito]</span></span></span>
+          </figcaption>
+        </figure>
+
+        <div class="about">
+          <span class="tag-ex">OPCIONAL</span>
+          <h3 class="title" style="font-size:1.4rem">Quem somos</h3>
+          <p><span class="ph">[Uma linha de “quem somos”, escrita pelo Paulo.]</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
