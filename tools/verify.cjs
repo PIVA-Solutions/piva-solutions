@@ -11,6 +11,22 @@ for (const url of urls) {
   const file = path.join(root,name,name.endsWith('/')?'index.html':'');
   const doc = new JSDOM(fs.readFileSync(file,'utf8'),{url}).window.document;
   pages.set(url,doc);
+  assert.doesNotMatch(doc.body.textContent, /Computer Performance/i, url);
+  assert(!doc.querySelector('#performance, a[href$="#performance"], a[href*="Computer%20Performance"]'), url);
+  if (name === '/') {
+    const shots = [...doc.querySelectorAll('.car__stage img')];
+    assert(shots.length > 0 && shots.length === doc.querySelectorAll('.car__stage').length * 2);
+    assert.equal(new Set(shots.map(img => img.alt.trim())).size, shots.length, 'Descrições repetidas');
+  }
+  if (['/', '/produtos.html', '/criacao-de-sites/', '/privacidade/'].includes(name)) {
+    const meta = key => doc.querySelector('meta['+(key.startsWith('og:')?'property':'name')+'="'+key+'"]')?.content;
+    assert.equal(meta('og:image:width'), '1200');
+    assert.equal(meta('og:image:height'), '630');
+    assert(meta('og:image:alt')?.trim(), url);
+    assert.equal(meta('twitter:image'), meta('og:image'));
+    assert.equal(meta('twitter:card'), 'summary_large_image');
+    assert(fs.statSync(path.join(root,new URL(meta('og:image')).pathname)).size < 300000);
+  }
   assert.equal(doc.querySelector('link[rel=canonical]').href,url);
   assert(!doc.querySelector('meta[name=robots][content*=noindex]'));
   assert.equal(doc.querySelectorAll('main h1').length,1,url);

@@ -371,20 +371,6 @@ body.show-proposed [data-proposed] { outline: 2px dashed #ffd257; outline-offset
 .pillar.lg.is-lit { border-radius: 18px; }
 @media (min-width: 48rem) { .pillars { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
 
-.perf { padding-block: clamp(3rem, 7vw, 5rem); }
-.perf__row { display: grid; gap: 1.5rem; padding-block: 2.5rem; border-block: 1px dashed var(--line-2); }
-.perf__icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 14px; color: var(--accent); background: rgb(34 193 247 / .08); border: 1px solid rgb(34 193 247 / .25); }
-.perf__icon .ico { width: 1.6rem; height: 1.6rem; }
-.perf__title { font: 700 1.8rem/1.05 var(--f-display); text-transform: uppercase; margin-bottom: .6rem; }
-.perf__body > p { color: var(--muted); max-width: 44rem; }
-.perf__trust { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 1rem; }
-.perf__trust li { display: inline-flex; align-items: center; gap: .4rem; }
-.perf__trust .ico { color: var(--accent); }
-.perf__body .perf__scope { margin-top: .75rem; font-size: .9rem; color: var(--dim); }
-.perf .km { margin-bottom: .6rem; }
-.perf__row > .btn { justify-self: start; }
-@media (min-width: 64rem) { .perf__row { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 2.5rem; } }
-
 .finish { text-align: center; overflow: clip; }
 .finish__inner { display: grid; justify-items: center; }
 .finish .title--xl { max-width: 18ch; }

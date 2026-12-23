@@ -1,11 +1,9 @@
 const WA = "https://wa.me/5511912418550";
 const MSG_DIGITAL = "?text=Ol%C3%A1%2C%20PIVA%21%20Quero%20conversar%20sobre%20a%20presen%C3%A7a%20digital%20do%20meu%20neg%C3%B3cio.";
-const MSG_PERF = "?text=Ol%C3%A1%2C%20PIVA%21%20Quero%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20de%20Computer%20Performance.";
 
 module.exports = {
   links: {
     whatsapp: WA + MSG_DIGITAL,
-    whatsappPerf: WA + MSG_PERF,
     whatsappPlain: WA,
     email: "mailto:contato@pivasolutions.com.br",
     emailAddress: "contato@pivasolutions.com.br",
@@ -77,14 +75,6 @@ module.exports = {
     note: "Condições de suporte, correções e continuidade são combinadas conforme o escopo de cada projeto."
   },
 
-  perf: {
-    label: "Serviço complementar",
-    title: "Computer Performance",
-    text: "Formatação, otimização e configuração para deixar o computador do seu negócio mais estável, organizado e preparado para o dia a dia.",
-    trust: ["Somente softwares e licenças legítimas.", "Backup combinado antes de começar."],
-    scope: "Atuação na parte lógica (software). Reparo e manutenção física de hardware não fazem parte do serviço."
-  },
-
   why: {
     label: "Diferenciais",
     title: "Por que a PIVA",
@@ -111,7 +101,7 @@ module.exports = {
   ],
 
   coverage: "São Paulo, SP · Atendimento remoto em todo o Brasil",
-  footerServices: "Sites • Landing Pages • Sistemas • Automações • Computer Performance",
+  footerServices: "Sites • Landing Pages • Sistemas • Automações",
 
   megaMenu: [
     { id: "solucoes", label: "Soluções", columns: [
@@ -126,8 +116,7 @@ module.exports = {
       ]},
       { heading: "Outras soluções", items: [
         { title: "Sites para barbearias", text: "Cortes, equipe e reservas.", href: "sites-para-barbearias/" },
-        { title: "Sites para clínicas de estética", text: "Serviços, avaliações e agenda.", href: "sites-para-clinicas-de-estetica/" },
-        { title: "Computer Performance", text: "Formatação, otimização e configuração — parte lógica (software).", href: "./#performance" }
+        { title: "Sites para clínicas de estética", text: "Serviços, avaliações e agenda.", href: "sites-para-clinicas-de-estetica/" }
       ]}
     ], proposedTexts: true },
     { id: "produtos", label: "Produtos", proposed: true, columns: [
