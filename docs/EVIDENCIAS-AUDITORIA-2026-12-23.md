@@ -85,9 +85,9 @@ Branch `front/auditoria-2026-12-23`, criada a partir de `seo/auditoria-2026-12-2
 
 | Item | Situação |
 |---|---|
-| 1. Fabiano na vitrine | Pergunta feita ao Paulo: tirar o cartão ou manter sem citar o evento. Nada mudou até ele responder. |
+| 1. Fabiano na vitrine | O Paulo decidiu em 23/12: "Manter, mas sem citar o evento!". As capturas atuais mostram "Nome do evento", "20 de dezembro" e "Ao vivo". A proposta de texto e de captura recortada foi enviada a ele, e nada foi aplicado ainda. |
 | 2. Atendimento presencial | Aplicado conforme `SEO/2026-12-23-auditoria-seo/ESPECIFICACAO-PARA-FRONT-E-BACK.md`. O Paulo aprovou as variações em 23/12 (mensagem do integrador). Veja a seção abaixo. |
-| 3. Imagem de compartilhamento | A arte não cita o Computer Performance. Ela foi mostrada ao Paulo e aguarda aprovação. Nenhuma sobra do Computer Performance no texto visível das 12 páginas: `npm test` já confere isso. |
+| 3. Imagem de compartilhamento | **APROVADA pelo Paulo em 23/12** ("Aprovo a arte"), sem ajuste: `compartilhar-piva-1200x630.jpg` deixa de ser proposta. Ela não cita o Computer Performance. Nenhuma sobra do Computer Performance no texto visível das 12 páginas: `npm test` já confere isso. |
 | 4. Prova de cliente | Espaço projetado em `docs/propostas/depoimento.html`, fora de `site/`, com prints de 320 e 1366 px. Só lugares vazios marcados, sem frase, nome ou número. |
 | 5. Conferência visual | Veja abaixo. |
 
