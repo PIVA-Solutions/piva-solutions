@@ -15,6 +15,17 @@ for (const url of urls) {
   assert(!doc.querySelector('meta[name=robots][content*=noindex]'));
   assert.equal(doc.querySelectorAll('main h1').length,1,url);
   assert.equal(doc.querySelectorAll('script[data-website-id]').length,1,url);
+  const policy = doc.querySelector('meta[http-equiv="Content-Security-Policy"]').content;
+  assert.match(policy,/script-src 'self'; connect-src 'self' https:\/\/gateway\.umami\.is;/,url);
+  assert.equal(doc.querySelectorAll('style,[style],script:not([src]):not([type="application/ld+json"])').length,0,url+' tem estilo ou script embutido');
+  for (const img of doc.querySelectorAll('main img[src*="assets/projetos/"]')) {
+    assert(img.alt.trim(),url+' captura sem descrição '+img.getAttribute('src'));
+    assert(!img.closest('[aria-hidden="true"]'),url+' captura escondida do leitor de tela '+img.getAttribute('src'));
+  }
+  const og = new URL(doc.querySelector('[property="og:image"]').content);
+  assert.equal(og.origin,new URL(url).origin);
+  assert(fs.existsSync(path.join(root,og.pathname)),og.href);
+  assert(!/symbol-piva/.test(og.pathname),url+' compartilha só o símbolo');
   const ids = [...doc.querySelectorAll('[id]')].map(el=>el.id);
   assert.equal(new Set(ids).size,ids.length,url);
   titles.add(doc.title);
@@ -27,6 +38,7 @@ for (const url of urls) {
   }
 }
 assert.equal(pages.size,11);
+assert.equal(fs.readFileSync(path.join(root,'favicon.ico')).readUInt16LE(2),1);
 assert.equal(titles.size,urls.length);
 assert.equal(descriptions.size,urls.length);
 for (const [url,doc] of pages) {

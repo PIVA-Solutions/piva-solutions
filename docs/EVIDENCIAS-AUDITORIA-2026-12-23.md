@@ -1,0 +1,72 @@
+# Evidências das correções da auditoria de 23/12/2026
+
+Base: `main` em `8e535d0`. Branch: `auditoria/2026-12-23`. Prévia: repositório `piva-solutions-staging`, commit `be8bbc9`. Nada foi publicado em produção.
+
+## O que mudou
+
+| Item | Mudança |
+|---|---|
+| A1 (P2) | As 16 capturas da vitrine da página inicial e as 2 do catálogo de produtos ganharam descrição. Elas também deixaram de ficar escondidas dos leitores de tela. O símbolo do cabeçalho continua com `alt=""`. |
+| A2 (P1) | Nova imagem de compartilhamento de 1200 x 630, com 53,6 KB, em quatro páginas. É uma proposta e aguarda aprovação. |
+| A3 (P5) | Privacidade usa a mesma CSP das páginas do build. O estilo e o script foram para arquivos próprios. O texto não mudou. |
+| A4 (P6) | `favicon.ico` na raiz, com 16, 32 e 48 px, gerado do símbolo existente. |
+| A5 (O1) | `docs/README.md` reescrito e árvore de pastas do `README.md` corrigida. |
+| Apoio | `tools/staging.cjs` gera a cópia de staging. `npm test` passou a conferir descrições, CSP, imagem de compartilhamento e `favicon.ico`. |
+
+## Página por página
+
+| Página | Mudança |
+|---|---|
+| Início | Descrição de 16 capturas e imagem de compartilhamento |
+| Produtos | Descrição de 2 capturas e imagem de compartilhamento |
+| Criação de sites | Imagem de compartilhamento |
+| Privacidade | Imagem de compartilhamento, CSP, estilo e script em arquivos próprios |
+| Landing pages, revendas, sistemas, automações, PIVA Agenda, barbearias, estética e 404 | Sem mudança |
+
+## Como foi conferido
+
+Na prévia, com Chromium, em telas de 320 e 1366 px:
+
+- As 12 páginas respondem 200 com `noindex`. Um endereço inexistente responde 404.
+- Nenhuma chamada ao Umami, nenhum erro de JavaScript ou de CSP e nenhuma rolagem lateral.
+- Nenhum link interno quebrado, nenhuma imagem faltando e nenhuma captura sem descrição.
+- A imagem de compartilhamento e o `favicon.ico` respondem 200.
+
+Em ambiente local:
+
+- `npm test` passa e o build repetido dá o mesmo resultado.
+- Início, Produtos e Privacidade foram abertas com a CSP de produção e o envio ao Umami interceptado: nenhum erro e uma visualização simulada em cada.
+
+### Títulos, H1 e canônicas, antes e depois
+
+A comparação foi entre a `main`, a branch e a prévia. As descrições também são idênticas nas 11 páginas do sitemap. `sitemap.xml`, `robots.txt` e `404.html` não mudaram.
+
+| Página (canônica) | Título | H1 | Resultado |
+|---|---|---|---|
+| `/` | Sites, sistemas web e automações para empresas \| PIVA Solutions | Criação de sites, sistemas e automações | Igual |
+| `/criacao-de-sites/` | Criação de sites em São Paulo e em todo o Brasil \| PIVA | Criação de sites profissionais | Igual |
+| `/landing-pages/` | Criação de landing pages para campanhas \| PIVA Solutions | Criação de landing pages | Igual |
+| `/sites-para-revendas/` | Sites para lojas de veículos e revendas \| PIVA Solutions | Sites para lojas de veículos | Igual |
+| `/desenvolvimento-de-sistemas/` | Desenvolvimento de sistemas web sob medida \| PIVA Solutions | Sistemas web sob medida | Igual |
+| `/automacoes/` | Automação de processos para pequenas empresas \| PIVA Solutions | Automação de processos | Igual |
+| `/produtos.html` | PIVA Motors e PIVA Agenda \| Produtos PIVA Solutions | Produtos PIVA Estoque e agendamento online | Igual |
+| `/piva-agenda/` | PIVA Agenda \| Sistema de agendamento online para seu site | Agendamento online no seu site | Igual |
+| `/sites-para-barbearias/` | Sites para barbearias com agendamento online \| PIVA Solutions | Sites para barbearias | Igual |
+| `/sites-para-clinicas-de-estetica/` | Sites para clínicas de estética \| PIVA Solutions | Sites para clínicas de estética | Igual |
+| `/privacidade/` | Política de Privacidade · PIVA Solutions | Política de Privacidade | Igual |
+
+## C1: crédito no rodapé dos sites de clientes
+
+Texto visível: **Desenvolvido por PIVA Solutions**
+
+```html
+<a href="https://pivasolutions.com.br/" target="_blank" rel="noopener">Desenvolvido por PIVA Solutions</a>
+```
+
+O link não leva `nofollow`. Cada site é alterado no próprio repositório, com publicação aprovada lá.
+
+## O que ficou de fora
+
+- Prévia real do link no WhatsApp: só dá para testar depois da publicação, porque o endereço da imagem é o de produção.
+- Leitor de tela, Safari, Firefox e aparelho real não foram testados.
+- Conteúdo que depende de decisão da PIVA não foi alterado nesta rodada.
