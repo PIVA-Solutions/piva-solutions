@@ -87,11 +87,11 @@ module.exports = {
 
   contact: {
     title: "Vamos conversar sobre o seu projeto.",
-    text: "A PIVA fica em São Paulo e atende empresas de todo o Brasil por WhatsApp, e-mail ou telefone. Conte o que você quer resolver e como sua equipe trabalha hoje."
+    text: "Em São Paulo, o atendimento pode ser presencial: vamos até a sua empresa ou combinamos um local de encontro. Para o restante do Brasil, o atendimento é remoto, por WhatsApp, e-mail ou telefone. Conte o que você quer resolver e como sua equipe trabalha hoje."
   },
 
   faq: [
-    ["Preciso estar em São Paulo para contratar a PIVA?", "Não. Nosso atendimento é remoto em todo o Brasil. Você envia os materiais, revisa as entregas por etapas e aprova a versão final online. Se a equipe estiver em outro fuso horário, combinamos os horários de contato."],
+    ["Preciso estar em São Paulo para contratar a PIVA?", "Não. Atendemos todo o Brasil por WhatsApp, e-mail ou telefone. Em São Paulo, também podemos ir até a sua empresa ou combinar um local de encontro. Você envia os materiais, revisa as entregas por etapas e aprova a versão final online. Se a equipe estiver em outro fuso horário, combinamos os horários de contato."],
     ["Preciso fornecer textos e fotos?", "Sim. As informações do seu negócio, como serviços, preços, contatos, fotos e materiais, vêm de você. A gente organiza, melhora a clareza e adapta para o site. Uma rodada de revisão textual está incluída e você aprova o conteúdo antes da publicação."],
     ["Domínio e hospedagem ficam no meu nome?", "Sim. O domínio e a hospedagem ficam no seu nome e são pagos diretamente por você aos fornecedores. A PIVA ajuda na escolha, configuração e publicação."],
     ["Eu recebo o código do meu site?", "Sim. Em sites e landing pages, o código-fonte está incluído por padrão e é entregue conforme as condições do projeto."],
@@ -100,7 +100,7 @@ module.exports = {
     ["Eu preciso entender de tecnologia?", "Você não precisa entender de tecnologia. A gente cuida da parte técnica e trabalha com as informações que você conhece melhor: as do seu negócio."]
   ],
 
-  coverage: "São Paulo, SP · Atendimento remoto em todo o Brasil",
+  coverage: "Em São Paulo, podemos atender na sua empresa ou em local combinado. No restante do Brasil, atendemos a distância.",
   footerServices: "Sites • Landing Pages • Sistemas • Automações",
 
   megaMenu: [

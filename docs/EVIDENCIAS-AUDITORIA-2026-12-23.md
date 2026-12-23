@@ -86,7 +86,7 @@ Branch `front/auditoria-2026-12-23`, criada a partir de `seo/auditoria-2026-12-2
 | Item | Situação |
 |---|---|
 | 1. Fabiano na vitrine | Pergunta feita ao Paulo: tirar o cartão ou manter sem citar o evento. Nada mudou até ele responder. |
-| 2. Atendimento presencial | Aguardando. A especificação do SEO (`ESPECIFICACAO-PARA-FRONT-E-BACK.md`) ainda não existe, e o texto só entra depois da aprovação do Paulo. |
+| 2. Atendimento presencial | Aplicado conforme `SEO/2026-12-23-auditoria-seo/ESPECIFICACAO-PARA-FRONT-E-BACK.md`. O Paulo aprovou as variações em 23/12 (mensagem do integrador). Veja a seção abaixo. |
 | 3. Imagem de compartilhamento | A arte não cita o Computer Performance. Ela foi mostrada ao Paulo e aguarda aprovação. Nenhuma sobra do Computer Performance no texto visível das 12 páginas: `npm test` já confere isso. |
 | 4. Prova de cliente | Espaço projetado em `docs/propostas/depoimento.html`, fora de `site/`, com prints de 320 e 1366 px. Só lugares vazios marcados, sem frase, nome ou número. |
 | 5. Conferência visual | Veja abaixo. |
@@ -101,3 +101,21 @@ Branch `front/auditoria-2026-12-23`, criada a partir de `seo/auditoria-2026-12-2
 - **Para o Backend:** o `site.css` continua com `?v=2.0.0` em todas as páginas. Para quem já visitou o site, o cache pode segurar a versão antiga até a versão subir.
 
 Não testado: aparelho real, Safari, Firefox e leitor de tela.
+
+### Atendimento presencial (texto visível)
+
+Foram trocadas só as frases sobre a forma de atendimento. O resto de cada trecho ficou como estava.
+
+| Onde | Fonte alterada |
+|---|---|
+| Contato (Início e Produtos): primeira frase trocada pelo texto aprovado | `tools/content.cjs` (`contact.text`) |
+| Pergunta "Preciso estar em São Paulo para contratar a PIVA?" | `tools/content.cjs` (o resto da resposta foi mantido) |
+| Rodapé das 10 páginas comerciais | `tools/content.cjs` (`coverage`) |
+| Criação de sites, Sistemas, Automações, Revendas, PIVA Agenda, Barbearias e Clínicas de estética: as 7 frases da especificação | HTML de cada página em `site/` |
+| Landing pages | Só o rodapé |
+
+Conferência:
+- Título, descrição, H1, canônica e JSON-LD das 12 páginas são idênticos aos de `f1b6b37`, comparados por script.
+- Nenhum texto novo cita escritório, sede, bairro, horário ou prazo. As duas menções a "bairro" que já existiam falam do negócio do cliente.
+- `npm test` passa. Nenhuma rolagem lateral nem erro em 320, 768 e 1366 px. O rodapé fica legível em 320 px.
+- Dado estruturado (parte Backend da especificação): não foi mexido.
