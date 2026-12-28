@@ -15,7 +15,8 @@ for (const url of urls) {
   assert(!doc.querySelector('#performance, a[href$="#performance"], a[href*="Computer%20Performance"]'), url);
   if (name === '/') {
     const shots = [...doc.querySelectorAll('.car__stage img')];
-    assert(shots.length > 0 && shots.length === doc.querySelectorAll('.car__stage').length * 2);
+    assert(shots.length > 0 && shots.length === doc.querySelectorAll('.car__stage').length * 2 - doc.querySelectorAll('.car__stage--solo').length);
+    assert(!/evento/i.test(doc.getElementById('proj-fabiano').closest('.car').outerHTML), 'O cartão do Fabiano não cita o evento');
     assert.equal(new Set(shots.map(img => img.alt.trim())).size, shots.length, 'Descrições repetidas');
   }
   if (['/', '/produtos.html', '/criacao-de-sites/', '/privacidade/'].includes(name)) {

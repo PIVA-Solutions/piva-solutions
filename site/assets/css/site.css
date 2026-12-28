@@ -324,6 +324,7 @@ body.show-proposed [data-proposed] { outline: 2px dashed #ffd257; outline-offset
 .car__bar { display: flex; align-items: center; gap: .3rem; height: 1.35rem; padding-inline: .55rem; background: #121b25; }
 .car__bar i { width: .38rem; height: .38rem; border-radius: 50%; background: rgb(255 255 255 / .22); }
 .car__url { margin-left: .5rem; padding: .1rem .55rem; border-radius: 999px; background: rgb(255 255 255 / .06); font-size: .62rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.car__stage--solo .car__screen { left: 8%; top: 10%; width: 84%; }
 .car__screen img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .car__phone { position: absolute; right: 6%; bottom: 9%; width: 22%; aspect-ratio: 9 / 19.5; border-radius: 16px; padding: 3px; background: linear-gradient(160deg, #3a4654, #0b1118 45%, #222c38); box-shadow: 0 24px 40px rgb(0 0 0 / .65); transition: transform .6s var(--ease-out); }
 .car__phone img { width: 100%; height: 100%; border-radius: 13px; object-fit: cover; object-position: top; }
