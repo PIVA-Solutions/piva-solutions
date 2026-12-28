@@ -28,9 +28,25 @@
     }
     return result;
   }
+  // Enviar apenas o domínio público reconhecido, sem subdomínios ou caminhos.
+  const sources = ["google.com", "google.com.br", "bing.com", "instagram.com",
+    "facebook.com", "linkedin.com", "whatsapp.com"];
+  function referral() {
+    try {
+      const url = new URL(document.referrer);
+      if (url.origin === location.origin) return { internal: true };
+      if (url.protocol === "https:" || url.protocol === "http:") {
+        const domain = sources.find(d => url.hostname === d || url.hostname.endsWith("." + d));
+        if (domain) return { domain };
+      }
+    } catch {}
+    return {};
+  }
+  const { internal, domain } = referral();
+  const tags = clean(new URLSearchParams(location.search));
+  // Atribuição da entrada é independente da memória de campanha usada no WhatsApp.
+  const query = internal ? "" : new URLSearchParams(tags).toString();
   function origin() {
-    const tags = clean(new URLSearchParams(location.search));
-    const internal = document.referrer.startsWith(location.origin + root);
     const key = "piva.campanha";
     if (internal && !Object.keys(tags).length) {
       try {
@@ -39,16 +55,7 @@
         if (["direta", "outra", ...allowed.utm_source].includes(source)) return { origem: source, ...clean(previous) };
       } catch {}
     }
-    let source = "direta";
-    if (document.referrer && !internal) {
-      source = "outra";
-      try {
-        const host = new URL(document.referrer).hostname;
-        for (const domain of ["google.com", "google.com.br", "bing.com", "instagram.com", "facebook.com", "linkedin.com", "whatsapp.com"]) {
-          if (host === domain || host.endsWith("." + domain)) source = domain.split(".")[0];
-        }
-      } catch {}
-    }
+    const source = domain ? domain.split(".")[0] : document.referrer && !internal ? "outra" : "direta";
     const data = { origem: tags.utm_source || source, ...tags };
     try { sessionStorage.setItem(key, new URLSearchParams(data).toString()); } catch {}
     return data;
@@ -57,7 +64,12 @@
   // API de eventos do Umami Cloud. Não carregar o tracker automático nem ler o texto dos links.
   function send(name, data) {
     const payload = { hostname: location.hostname, url: page };
-    if (name) Object.assign(payload, { name, data });
+    if (name) {
+      Object.assign(payload, { name, data });
+    } else {
+      if (query) payload.url += "?" + query;
+      if (domain) payload.referrer = "https://" + domain + "/";
+    }
     fetch("https://gateway.umami.is/api/send", {
       method: "POST", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true,
       redirect: "error", headers: { "Content-Type": "application/json" },
