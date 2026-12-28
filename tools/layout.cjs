@@ -31,6 +31,8 @@ module.exports = function layout(document) {
     return s("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false", class: cls || "ico" },
       paths.map((d) => s("path", { d })));
   }
+  const WA = ["M7.9 20A9 9 0 1 0 4 16.1L2 22Z", "M9.5 8.6c.3-.7.6-.7.9-.7h.6c.2 0 .4.1.5.4l.8 1.8c.1.2 0 .5-.1.6l-.6.7c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6 0l.7-.6c.2-.1.4-.2.6-.1l1.8.8c.3.1.4.3.4.5v.6c0 .3 0 .6-.7.9-.6.3-1.6.5-3.2-.3a9.6 9.6 0 0 1-4.2-4.2c-.8-1.6-.6-2.6-.3-3.2z"];
+  const IG = ["M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z", "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z", "M17.5 6.5h.01"];
   const arrow = () => icon(["M4 12h15M13 6l6 6-6 6"], "ico ico--arrow");
   const external = () => icon(["M7 17 17 7M9 7h8v8"], "ico ico--ext");
   const chevron = () => icon(["M6 9l6 6 6-6"], "ico ico--chev");
@@ -96,12 +98,11 @@ module.exports = function layout(document) {
     const nav = h("nav", { class: "nav", id: "site-nav", "aria-label": "Principal" }, list);
     const menuBtn = h("button", { class: "menu-btn", type: "button", "aria-expanded": "false", "aria-controls": "site-nav" },
       h("span", { class: "menu-btn__bars", "aria-hidden": "true" }, h("span"), h("span")), h("span", { class: "sr-only", text: "Menu" }));
-    const hud = h("div", { class: "hud", "aria-hidden": "true" }, ring("ring--hud"), h("span", { class: "hud__pct", text: "0%" }));
+    const ig = h("a", Object.assign({ class: "header-ig", href: C.links.instagram, "aria-label": "Instagram da PIVA, @pivasolutionss (abre em nova aba)" }, ext(C.links.instagram)), icon(IG));
     const cta = h("a", Object.assign({ class: "header-cta lg-target", href: C.links.whatsapp }, ext(C.links.whatsapp)),
       "Falar com a PIVA", h("span", { class: "sr-only", text: " no WhatsApp (abre em nova aba)" }));
     const el = h("header", { class: "site-header" },
-      h("div", { class: "site-header__bar" }, brand, nav, hud, cta, menuBtn),
-      h("div", { class: "progress", "aria-hidden": "true" }, h("span", { class: "progress__fill" })));
+      h("div", { class: "site-header__bar" }, brand, nav, ig, cta, menuBtn));
     return el;
   }
 
@@ -115,151 +116,95 @@ module.exports = function layout(document) {
       list);
   }
 
-  function hero() {
-    const H = C.hero;
-    const marquee = h("div", { class: "marquee", "aria-hidden": "true" },
-      h("div", { class: "marquee__track" }, [0, 1, 2, 3].flatMap(() => C.strip.map((x) => h("span", { class: "marquee__item" }, h("span", { class: "plate", text: x }), h("span", { class: "marquee__sep" }))))));
+  // Botão da direção A: canto cortado desenhado nas camadas de fundo, para o foco continuar visível.
+  function cta(label, href, sr, variant) {
+    return h("a", Object.assign({ class: "cta" + (variant ? " cta--" + variant : ""), href }, ext(href)),
+      h("span", { text: label }), variant === "ghost" ? null : arrow(), sr ? h("span", { class: "sr-only", text: sr }) : null);
+  }
+  const waCta = () => cta("Falar com a PIVA", C.links.whatsapp, " no WhatsApp (abre em nova aba)");
 
-    const cmds = [["piva diagnostico", H.proof[0]], ["piva build --sob-medida", H.proof[1]], ["piva deploy", H.proof[2]]];
-    const term = h("div", { class: "term lg-static", "aria-hidden": "true" },
-      h("div", { class: "term__bar" }, h("i"), h("i"), h("i"), h("span", { class: "term__title", text: "~/seu-negocio — zsh" })),
-      h("div", { class: "term__body" },
-        cmds.flatMap(([c, ok]) => [
-          h("p", { class: "term__line term__cmd", "data-type": c }, h("span", { class: "term__ps", text: "$" }), h("span", { class: "term__txt" })),
-          h("p", { class: "term__line term__ok" }, h("span", { class: "term__check", text: "✓" }), ok)]),
-        h("p", { class: "term__line term__live" }, h("span", { class: "term__dot" }), "seu-negocio.com.br", h("span", { class: "term__tag", text: "online" })),
-        h("p", { class: "term__line term__cursor-line" }, h("span", { class: "term__ps", text: "$" }), h("span", { class: "term__cursor" }))));
-    const win = h("div", { class: "win lg-static", "aria-hidden": "true" },
-      h("div", { class: "win__bar" }, h("i"), h("i"), h("i"), h("span", { class: "win__url", text: "seu-negocio.com.br" })),
-      h("div", { class: "win__body" },
-        h("span", { class: "wf wf--nav" }), h("span", { class: "wf wf--hero" }), h("span", { class: "wf wf--line" }), h("span", { class: "wf wf--line wf--short" }),
-        h("span", { class: "wf wf--btn" }),
-        h("div", { class: "wf-grid" }, h("span", { class: "wf wf--card" }), h("span", { class: "wf wf--card" }), h("span", { class: "wf wf--card" }))));
-    return h("section", { class: "hero scene", id: "topo", "aria-labelledby": "hero-title", "data-stop": "Início" },
-      h("div", { class: "hero__mesh", "aria-hidden": "true" }),
-      h("div", { class: "wrap hero__grid" },
-        h("div", { class: "hero__copy" },
-          h("p", { class: "eyebrow" }, h("span", { class: "eyebrow__led", "aria-hidden": "true" }), H.eyebrow),
-          h("h1", { class: "hero__title", id: "hero-title" },
-            h("span", { class: "line" }, h("span", { class: "line__in", text: H.title })), " ",
-            h("span", { class: "line line--accent" }, h("span", { class: "line__in", text: H.titleAccent }))),
-          h("p", { class: "hero__lead", text: H.lead }),
-          h("div", { class: "hero__actions" }, waBtn("primary magnetic"), proposed(btn("Ver projetos", "#projetos", null, "ghost"))),
-          h("ul", { class: "proof", "aria-label": "Como a PIVA trabalha" }, H.proof.map((p) => h("li", null, check(), p)))),
-        h("div", { class: "hero__stage" }, win, term)),
-      h("ul", { class: "sr-only", "aria-label": "Serviços" }, C.strip.map((x) => h("li", { text: x }))),
-      marquee);
+  // Rota P: o traço único do P da marca. Decorativa; a mesma informação está na lista de etapas.
+  function route(steps) {
+    const d = "M66 40H240A60 60 0 0 1 240 160H100V258L86 266";
+    const at = [[94, 40, 66, 13, "start"], [300, 100, 262, 104, "end"], [100, 232, 138, 237, "start"]];
+    const node = ([cx, cy]) => {
+      const x = cx - 28, y = cy - 18;
+      return s("g", { class: "node", "data-cx": cx, "data-cy": cy },
+        s("polygon", { class: "node__frame", points: [[x + 8, y], [x + 56, y], [x + 56, y + 36], [x, y + 36], [x, y + 8]].map((p) => p.join(",")).join(" ") }),
+        s("rect", { class: "node__glow", x: x + 7, y: y + 9, width: 42, height: 18, rx: 9 }),
+        s("rect", { class: "node__off", x: x + 10, y: y + 14, width: 36, height: 8, rx: 4 }),
+        s("rect", { class: "node__on", x: x + 10, y: y + 14, width: 36, height: 8, rx: 4 }));
+    };
+    const label = ([, , x, y, anchor], st) => {
+      const el = s("text", { class: "route__lbl", x, y, "text-anchor": anchor }, s("tspan", { class: "route__n" }));
+      el.firstChild.textContent = st.n;
+      el.append(" " + st.label);
+      return el;
+    };
+    return h("div", { class: "route-col", id: "rota" },
+      h("button", { class: "runctl", type: "button", "aria-pressed": "false", text: "Pausar" }),
+      s("svg", { class: "route", viewBox: "0 0 360 290", "aria-hidden": "true", focusable: "false" },
+        s("path", { class: "route__guide", d }), s("path", { class: "route__prog", d }),
+        at.map(node),
+        s("path", { class: "route__trail", d }), s("path", { class: "route__head", d }),
+        steps.map((st, i) => label(at[i], st))));
   }
 
-  function problem() {
-    const P = C.problem;
-    return h("section", { class: "scene problem", id: "problema", "aria-labelledby": "problem-title", tabindex: "-1", "data-stop": "Problema" },
-      h("div", { class: "wrap problem__grid" },
-        h("div", { class: "problem__head" },
-          proposed(km(1, "O problema")),
-          title("h2", "title--lg", P.title, P.titleAccent, "problem-title"),
-          h("p", { class: "intro", text: P.intro })),
-        h("div", { class: "console lg-static" },
-          proposed(h("div", { class: "console__bar", "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("span", { text: "console · presença digital" }))),
-          h("ul", { class: "alerts" }, P.pains.map((p, i) => h("li", { class: "alert", vars: { "--i": i } },
-            h("span", { class: "alert__tag", "aria-hidden": "true", text: "aviso" }),
-            h("p", { text: p }))))),
-        h("p", { class: "statement fill-text", id: "problem-close" }, P.close, " ", h("span", { class: "title__accent", text: P.closeAccent }))));
-  }
+  function home() {
+    const H = C.hero, P = C.path, W = C.work, O = C.how;
+    const open = h("section", { class: "open", id: "topo", "aria-labelledby": "hero-title" },
+      h("h1", { class: "open__title", id: "hero-title" }, H.title, " ", H.titleAccent),
+      h("p", { class: "open__lead", text: H.lead }),
+      waCta());
 
-  function solutions() {
-    const S = C.solutions;
-    const icons = [
-      ["M3 5h18v14H3z", "M3 9h18", "M6 7h.01", "M9 7h.01"],
-      ["M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z", "M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6", "M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"],
-      ["M5 6h4v4H5z", "M15 14h4v4h-4z", "M9 8h3a2 2 0 0 1 2 2v4", "M12 13l2 2 2-2"]];
-    return h("section", { class: "scene solutions", id: "solucoes", "aria-labelledby": "solutions-title", tabindex: "-1", "data-stop": "Soluções" },
+    const steps = h("section", { class: "path", id: "solucoes", "aria-labelledby": "path-title", tabindex: "-1" },
+      h("h2", { class: "label", id: "path-title", text: P.title }),
+      h("ol", { class: "steps" }, P.steps.map((st) => h("li", { class: "step" },
+        h("span", { class: "step__no", "aria-hidden": "true", text: st.n }),
+        h("h3", { class: "step__title" }, h("span", { class: "mark" }, h("span", { class: "mark__t", text: st.label }))),
+        h("p", { text: st.text }),
+        h("a", { class: "more", href: st.href }, st.link, arrow())))));
+
+    const work = h("section", { class: "band work", id: "projetos", "aria-labelledby": "work-title", tabindex: "-1" },
       h("div", { class: "wrap" },
-        km(2, S.label),
-        title("h2", "title--lg", S.title, null, "solutions-title"),
-        h("div", { class: "lanes" }, S.offers.map((o, i) => h("article", { class: "lane lg-target" + (o.main ? " lane--main" : "") },
-          h("span", { class: "lane__icon", "aria-hidden": "true" }, icon(icons[i])),
-          h("div", { class: "lane__body" },
-            o.tag ? h("p", { class: "chip", text: o.tag }) : proposed(h("p", { class: "chip chip--on", text: "Ponto de partida" })),
-            h("h3", { class: "lane__title" }, h("a", { class: "link", href: o.href }, o.title, arrow())),
-            h("p", { text: o.text })),
-          h("span", { class: "lane__beam", "aria-hidden": "true" })))),
-        h("p", { class: "aside", text: S.close })));
-  }
+        h("h2", { class: "h2", id: "work-title", text: W.title }),
+        h("ul", { class: "cases" }, W.items.map(([id, line]) => {
+          const p = C.projects.items.find((x) => x.id === id);
+          return h("li", { class: "case" },
+            h("div", { class: "case__shot" },
+              h("img", { src: "assets/projetos/" + id + "-desk.jpg", width: "1440", height: "900", alt: p.shots.desk, loading: "lazy", decoding: "async" })),
+            h("h3", { class: "case__name", id: "proj-" + id },
+              h("a", Object.assign({ href: p.url }, ext(p.url)), p.name, h("span", { class: "sr-only", text: " (abre o site em nova aba)" }))),
+            h("p", { class: "case__line" }, line, " ", h("span", { class: "case__status", text: p.status + "." })));
+        })),
+        h("div", { class: "work__end" },
+          h("p", { class: "work__ask", text: W.cta }),
+          waCta(),
+          h("a", { class: "more", href: "criacao-de-sites/#sao-paulo" }, W.more, arrow()))));
 
-  function projects() {
-    const P = C.projects;
-    const groups = [["todos", "Todos"], ["clientes", "Clientes"], ["produtos", "Produtos PIVA"]];
-    const track = h("ul", { class: "garage__track", id: "garage-track", tabindex: "0", "aria-label": "Projetos (role para o lado)" },
-      P.items.map((p, i) => h("li", { class: "bay", "data-group": p.group, vars: { "--i": i } },
-        h("article", { class: "car lg-target", "aria-labelledby": "proj-" + p.id },
-          h("div", { class: "car__stage" + (p.shots.mob ? "" : " car__stage--solo") },
-            h("span", { class: "car__grid", "aria-hidden": "true" }),
-            h("div", { class: "car__screen" },
-              h("span", { class: "car__bar", "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("span", { class: "car__url", text: p.host })),
-              h("img", { src: "assets/projetos/" + p.id + "-desk.jpg", width: "1440", height: "900", alt: p.shots.desk, loading: "lazy", decoding: "async" })),
-            p.shots.mob && h("div", { class: "car__phone" }, h("img", { srcset: p.phoneSrcset, src: "assets/projetos/" + p.id + "-mob.jpg", width: "390", height: "844", alt: p.shots.mob, loading: "lazy", decoding: "async" })),
-            h("span", { class: "car__floor", "aria-hidden": "true" })),
-          h("div", { class: "car__info" },
-            h("p", { class: "car__meta" }, h("span", { class: "car__kind", text: p.kind }), h("span", { class: "chip " + ({ "No ar": "chip--live", "Em homologação": "chip--stage" }[p.status] || "chip--demo"), text: p.status })),
-            h("h3", { class: "car__name", id: "proj-" + p.id, text: p.name }),
-            h("p", { class: "car__text", text: p.text }),
-            h("p", { class: "car__links" },
-              h("a", Object.assign({ class: "link", href: p.url }, ext(p.url)), "Visitar", external(),
-                h("span", { class: "sr-only", text: " o site de " + p.name + " (abre em nova aba)" })),
-              p.more ? h("a", { class: "link link--muted", href: p.more }, "Conhecer o produto", arrow()) : null))))));
-
-    const filters = h("div", { class: "garage__filters", role: "group", "aria-label": "Filtrar projetos" },
-      groups.map(([id, lbl], i) => h("button", { class: "pill", type: "button", "data-filter": id, "aria-pressed": i === 0 ? "true" : "false", text: lbl })));
-    const prev = h("button", { class: "garage__arrow", type: "button", "aria-controls": "garage-track" }, icon(["M15 6l-6 6 6 6"]), h("span", { class: "sr-only", text: "Projeto anterior" }));
-    const next = h("button", { class: "garage__arrow", type: "button", "aria-controls": "garage-track" }, icon(["M9 6l6 6-6 6"]), h("span", { class: "sr-only", text: "Próximo projeto" }));
-    const count = h("p", { class: "garage__count", "aria-live": "polite" });
-
-    const section = proposed(h("section", { class: "scene garage", id: "projetos", "aria-labelledby": "projects-title", tabindex: "-1", "data-stop": "Projetos" },
-      h("div", { class: "wrap garage__head" },
-        h("div", null, km(3, P.label), title("h2", "title--lg", P.title, P.titleAccent, "projects-title"), h("p", { class: "intro", text: P.lead }),
-          h("a", { class: "link", href: "criacao-de-sites/#sao-paulo" }, "Ver projetos em São Paulo", arrow())),
-        h("div", { class: "garage__controls" }, filters, h("div", { class: "garage__nav" }, count, prev, next))),
-      h("div", { class: "garage__rail" }, track)));
-
-    return section;
-  }
-
-  function audience() {
-    const A = C.audience;
-    return h("section", { class: "scene audience", "aria-labelledby": "audience-title", id: "para-quem", tabindex: "-1", "data-stop": "Para quem é" },
-      h("div", { class: "wrap audience__grid" },
-        h("div", { class: "audience__head" }, km(4, A.label), title("h2", "title--lg", A.title, A.titleAccent, "audience-title"), waBtn("primary")),
-        h("ul", { class: "signs" }, A.items.map((i, n) => h("li", { class: "sign", vars: { "--i": n } },
-          h("span", { class: "sign__arrow", "aria-hidden": "true" }, icon(["M5 12h12M13 7l5 5-5 5"])), h("span", { text: i }))))));
-  }
-
-  function process() {
-    const P = C.process;
-    const rows = P.steps.map(([t], i) => h("li", { class: "pipe__row", "data-i": String(i) },
-      h("span", { class: "pipe__st" }), h("span", { class: "pipe__name", text: t }), h("span", { class: "pipe__state" })));
-    const pipe = h("div", { class: "pipe lg-static", "aria-hidden": "true" },
-      proposed(h("div", { class: "pipe__bar" }, h("span", { class: "pipe__title", text: "pipeline · seu projeto" }), h("span", { class: "pipe__count" }))),
-      h("ol", { class: "pipe__list" }, rows),
-      h("div", { class: "pipe__progress" }, h("span")));
-    const steps = h("ol", { class: "gears" }, P.steps.map(([t, d], i) => h("li", { class: "gear", "data-i": String(i) },
-      h("span", { class: "gear__n", "aria-hidden": "true" }, String(i + 1).padStart(2, "0")),
-      h("div", null, h("h3", { class: "gear__title", text: t }), h("p", { text: d })))));
-    return h("section", { class: "scene process", id: "processo", "aria-labelledby": "process-title", tabindex: "-1", "data-stop": "Como trabalhamos" },
-      h("div", { class: "wrap process__grid" },
-        h("div", { class: "process__side" }, km(5, P.label), title("h2", "title--lg", P.title, null, "process-title"), pipe),
-        h("div", null, steps, h("p", { class: "aside", text: P.note }))));
-  }
-
-  function why() {
-    const W = C.why;
-    return h("section", { class: "scene why", "aria-labelledby": "why-title", id: "diferenciais", tabindex: "-1", "data-stop": "Diferenciais" },
+    const how = h("section", { class: "band how", id: "processo", "aria-labelledby": "how-title", tabindex: "-1" },
       h("div", { class: "wrap" },
-        km(6, W.label),
-        title("h2", "title--xl fill-text", W.title, null, "why-title"),
-        h("ul", { class: "pillars" }, W.pillars.map(([t, d], i) => h("li", { class: "pillar lg-target" },
-          h("span", { class: "pillar__n", "aria-hidden": "true", text: String(i + 1).padStart(2, "0") }),
-          h("h3", { class: "pillar__title", text: t }), h("p", { text: d }))))));
+        h("h2", { class: "h2", id: "how-title", text: O.title }),
+        h("ol", { class: "how__steps" }, O.steps.map(([t, d], i) => h("li", null,
+          h("span", { class: "step__no", "aria-hidden": "true", text: "0" + (i + 1) }),
+          h("h3", { class: "how__title", text: t }), h("p", { text: d })))),
+        h("p", { class: "how__about", text: O.about })));
+
+    const end = h("section", { class: "band end", id: "contato", "aria-labelledby": "contact-title", tabindex: "-1" },
+      h("div", { class: "wrap" },
+        h("h2", { class: "h2 h2--xl", id: "contact-title", text: C.contact.title }),
+        h("p", { class: "end__text", text: C.coverage }),
+        waCta(),
+        h("p", { class: "end__alt" },
+          h("a", { href: C.links.email }, "Enviar e-mail", h("span", { class: "sr-only", text: " para " + C.links.emailAddress })),
+          h("a", Object.assign({ href: C.links.instagram }, ext(C.links.instagram)), "Instagram", h("span", { class: "sr-only", text: " da PIVA, @pivasolutionss (abre em nova aba)" })))));
+
+    return [h("div", { class: "wrap story" }, open, route(P.steps), steps), work, how, end];
+  }
+
+  // Botão flutuante do WhatsApp: o script só o mostra depois da abertura da página.
+  function fab() {
+    return h("a", Object.assign({ class: "fab", href: C.links.whatsapp, "aria-label": "Falar com a PIVA no WhatsApp" }, ext(C.links.whatsapp)), icon(WA));
   }
 
   function contact() {
@@ -272,19 +217,6 @@ module.exports = function layout(document) {
         h("div", { class: "finish__actions" }, waBtn("primary magnetic btn--xl"),
           h("a", { class: "btn btn--ghost", href: C.links.email }, h("span", { class: "btn__label", text: "Enviar e-mail" }),
             h("span", { class: "sr-only", text: " para a PIVA: " + C.links.emailAddress })))));
-  }
-
-  function faq() {
-    return h("section", { class: "scene faq", id: "faq", "aria-labelledby": "faq-title", tabindex: "-1", "data-stop": "FAQ" },
-      h("div", { class: "wrap faq__grid" },
-        h("div", null, km(9, "FAQ"), title("h2", "title--lg", "Perguntas frequentes", null, "faq-title")),
-        h("div", { class: "faq__sheet lg-static" }, C.faq.map(([q, a]) => {
-          const p = h("p");
-          const parts = a.split("{email}");
-          p.append(parts[0]);
-          if (parts.length > 1) p.append(h("a", { href: C.links.email, text: C.links.emailAddress }), parts[1]);
-          return h("details", { class: "faq__item" }, h("summary", null, h("span", { text: q }), h("span", { class: "faq__plus", "aria-hidden": "true" })), h("div", { class: "faq__a" }, p));
-        }))));
   }
 
   function footer() {
@@ -300,12 +232,10 @@ module.exports = function layout(document) {
         h("div", null,
           h("p", { class: "site-footer__heading", id: "footer-contact", text: "Contato" }),
           h("ul", { class: "site-footer__channels", "aria-labelledby": "footer-contact" },
-            ch(C.links.whatsappPlain, "Falar com a PIVA no WhatsApp (abre em nova aba)", "WhatsApp",
-              ["M7.9 20A9 9 0 1 0 4 16.1L2 22Z", "M9.5 8.6c.3-.7.6-.7.9-.7h.6c.2 0 .4.1.5.4l.8 1.8c.1.2 0 .5-.1.6l-.6.7c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6 0l.7-.6c.2-.1.4-.2.6-.1l1.8.8c.3.1.4.3.4.5v.6c0 .3 0 .6-.7.9-.6.3-1.6.5-3.2-.3a9.6 9.6 0 0 1-4.2-4.2c-.8-1.6-.6-2.6-.3-3.2z"]),
+            ch(C.links.whatsapp, "Falar com a PIVA no WhatsApp (abre em nova aba)", "WhatsApp", WA),
             ch(C.links.email, "Enviar e-mail para a PIVA: " + C.links.emailAddress, "E-mail",
               ["M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"]),
-            ch(C.links.instagram, "Abrir Instagram da PIVA, @pivasolutionss (abre em nova aba)", "Instagram",
-              ["M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z", "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z", "M17.5 6.5h.01"])))));
+            ch(C.links.instagram, "Abrir Instagram da PIVA, @pivasolutionss (abre em nova aba)", "Instagram", IG)))));
   }
 
   function productsPage() {
@@ -383,10 +313,10 @@ module.exports = function layout(document) {
 
   const main = body.querySelector("main#conteudo") || h("main", { id: "conteudo" });
   if (page === "produtos") main.append(...productsPage());
-  if (page === "home") main.append(hero(), problem(), solutions(), projects(), audience(), process(), why(), contact(), faq());
+  if (page === "home") main.append(...home());
 
   const stops = [...main.querySelectorAll("[data-stop]")].map((el) => ({ id: el.id, label: el.dataset.stop, el }));
   const scenery = h("div", { class: "scenery", "aria-hidden": "true" }, h("span", { class: "scenery__glow" }), h("span", { class: "scenery__grain" }));
   body.prepend(h("a", { class: "skip-link", href: "#conteudo" }, "Pular para o conteúdo"), header());
-  body.append(scenery, road(stops), main, footer());
+  body.append(...[scenery, page === "home" ? null : road(stops), main, footer(), fab()].filter(Boolean));
 }

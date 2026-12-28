@@ -153,7 +153,7 @@ async function build(key) {
   }
   if(share.keys.includes(key)) shareImage(doc);
   if(key) breadcrumbs(doc,key,prefix);
-  const html=dom.serialize().replace(/(assets\/(?:css\/site\.css|js\/site\.js))\?v=[\d.]+/g,'$1?v=2.1.0')
+  const html=dom.serialize().replace(/(assets\/(?:css\/site\.css|js\/site\.js))\?v=[\d.]+/g,'$1?v=2.2.0')
     .replace(/<\/section>(?=<section)/g,'</section>\n').replace(/<\/header>\s*/,'</header>\n')
     .replace(/<\/main>\s*/,'</main>\n').replace(/<\/body>\s*/,'</body>\n');
   fs.writeFileSync(file,html.replace(/^[ \t]*\r?\n/gm,'').replace(/[ \t]+$/gm,'').trim()+'\n');

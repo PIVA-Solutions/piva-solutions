@@ -1,5 +1,5 @@
 const WA = "https://wa.me/5511912418550";
-const MSG_DIGITAL = "?text=Ol%C3%A1%2C%20PIVA%21%20Quero%20conversar%20sobre%20a%20presen%C3%A7a%20digital%20do%20meu%20neg%C3%B3cio.";
+const MSG_DIGITAL = "?text=" + encodeURIComponent("Olá! Vim pelo site da PIVA e quero saber mais.");
 
 module.exports = {
   links: {
@@ -11,94 +11,46 @@ module.exports = {
   },
 
   hero: {
-    eyebrow: "Soluções digitais para pequenos negócios",
     title: "Criação de sites,",
     titleAccent: "sistemas e automações",
-    lead: "Seu negócio já funciona. Sua presença digital também deveria. De São Paulo, atendemos empresas de todo o Brasil com sites, landing pages e sistemas sob medida.",
-    proof: ["Escopo claro antes de começar", "Feito sob medida", "Suporte durante o projeto"]
+    lead: "Do primeiro site ao sistema que move a operação. De São Paulo para todo o Brasil."
   },
 
-  strip: ["Site", "Landing page", "Sistemas", "Automações"],
-
-  problem: {
-    title: "Seu negócio pode ser excelente.",
-    titleAccent: "Mas se o digital não mostra isso, o cliente não sabe.",
-    intro: "Muitos negócios dependem apenas de Instagram e WhatsApp, têm um site desatualizado ou ainda nem têm uma presença digital profissional.",
-    pains: [
-      "Seu negócio não aparece profissionalmente na internet.",
-      "O cliente procura informações e não encontra.",
-      "Seu site existe, mas está antigo, lento ou confuso.",
-      "Você depende apenas de Instagram e WhatsApp.",
-      "Sua presença digital não representa a qualidade do que você entrega."
-    ],
-    close: "Isso não é falta de qualidade no seu negócio.",
-    closeAccent: "É falta de uma presença digital à altura dele."
-  },
-
-  solutions: {
-    label: "Soluções",
-    title: "Não encaixamos seu negócio em uma solução genérica.",
-    offers: [
-      { id: "sites", title: "Sites & Landing Pages", href: "criacao-de-sites/", tag: null, main: true,
-        text: "Colocamos seu negócio no digital com uma presença profissional, responsiva e construída para facilitar contato, apresentação e conversão." },
-      { id: "sistemas", title: "Sistemas Web", href: "desenvolvimento-de-sistemas/", tag: "Quando precisar",
-        text: "Quando seu negócio precisa de mais do que um site, desenvolvemos soluções sob escopo para organizar processos e operações." },
-      { id: "automacoes", title: "Automações", href: "automacoes/", tag: "Quando precisar",
-        text: "Quando existem tarefas repetitivas ou processos manuais, avaliamos oportunidades de automação e integração entre ferramentas." }
-    ],
-    close: "Hoje pode ser um site. Amanhã, conforme seu negócio cresce, a PIVA pode evoluir a solução com sistemas e automações sob novo escopo."
-  },
-
-  audience: {
-    label: "Para quem é",
-    title: "Para quem é a",
-    titleAccent: "PIVA?",
-    items: [
-      "Pequenos negócios que já funcionam no mundo físico, mas ainda não estão bem representados no digital.",
-      "Profissionais autônomos que precisam apresentar seus serviços de forma profissional.",
-      "Empresas com sites antigos, desatualizados ou que já não representam a marca.",
-      "Negócios que dependem demais de Instagram e WhatsApp.",
-      "Negócios que, conforme crescem, precisam de soluções digitais mais estruturadas."
-    ]
-  },
-
-  process: {
-    label: "Como trabalhamos",
-    title: "Da necessidade à entrega — sem atalhos.",
+  path: {
+    title: "O que a PIVA faz",
     steps: [
-      ["Diagnóstico", "Entendemos a necessidade por trás do pedido antes de propor a solução."],
-      ["Escopo", "Definimos o que será desenvolvido, responsabilidades, prazo estimado e investimento antes do início."],
-      ["Desenvolvimento", "Construção da solução com acompanhamento e pontos de validação."],
-      ["Validação", "A solução é revisada em etapas, não só apresentada pronta no final."],
-      ["Entrega", "Solução entregue, validada e acompanhada das orientações necessárias para uso."]
-    ],
-    note: "Condições de suporte, correções e continuidade são combinadas conforme o escopo de cada projeto."
+      { n: "01", label: "Site", text: "Seu negócio no digital, com uma presença profissional que leva o cliente até você.", link: "Criação de sites", href: "criacao-de-sites/" },
+      { n: "02", label: "Sistema", text: "Quando a rotina pede mais do que um site, um sistema sob medida organiza a operação.", link: "Sistemas sob medida", href: "desenvolvimento-de-sistemas/" },
+      { n: "03", label: "Automação", text: "Tarefas repetitivas passam a rodar sozinhas, integradas às ferramentas que você já usa.", link: "Automação de processos", href: "automacoes/" }
+    ]
   },
 
-  why: {
-    label: "Diferenciais",
-    title: "Por que a PIVA",
-    pillars: [
-      ["Comunicação direta", "Menos burocracia entre problema, decisão e execução."],
-      ["Solução proporcional ao problema", "A solução é definida a partir da necessidade real do negócio."],
-      ["Evolução conforme a necessidade", "A PIVA pode ampliar a solução com novos projetos conforme a operação do cliente cresce."]
+  work: {
+    title: "Trabalho real",
+    cta: "Quer um projeto assim?",
+    more: "Ver projetos em São Paulo",
+    items: [
+      ["karen", "Portfólio de social media, com projetos de design e vídeos."],
+      ["rg", "Página de venda do programa de treino de Renan Guedes."],
+      ["dominari", "Barbearia na Penha, em São Paulo, com agendamento no site."],
+      ["piva-motors", "Plataforma da PIVA para lojas de veículos: estoque, administração e dashboard."]
     ]
+  },
+
+  how: {
+    title: "Como funciona",
+    steps: [
+      ["Conversa", "Entendemos a necessidade antes de propor a solução."],
+      ["Escopo", "O que será feito, prazo e investimento definidos antes de começar."],
+      ["Entrega", "Você valida por etapas e recebe a solução pronta para usar."]
+    ],
+    about: "A PIVA Solutions é uma empresa de tecnologia de São Paulo que atende pequenos negócios em todo o Brasil. Comunicação direta, do primeiro contato à entrega."
   },
 
   contact: {
     title: "Vamos conversar sobre o seu projeto.",
     text: "Em São Paulo, o atendimento pode ser presencial: vamos até a sua empresa ou combinamos um local de encontro. Para o restante do Brasil, o atendimento é remoto, por WhatsApp, e-mail ou telefone. Conte o que você quer resolver e como sua equipe trabalha hoje."
   },
-
-  faq: [
-    ["Preciso estar em São Paulo para contratar a PIVA?", "Não. Atendemos todo o Brasil por WhatsApp, e-mail ou telefone. Em São Paulo, também podemos ir até a sua empresa ou combinar um local de encontro. Você envia os materiais, revisa as entregas por etapas e aprova a versão final online. Se a equipe estiver em outro fuso horário, combinamos os horários de contato."],
-    ["Preciso fornecer textos e fotos?", "Sim. As informações do seu negócio, como serviços, preços, contatos, fotos e materiais, vêm de você. A gente organiza, melhora a clareza e adapta para o site. Uma rodada de revisão textual está incluída e você aprova o conteúdo antes da publicação."],
-    ["Domínio e hospedagem ficam no meu nome?", "Sim. O domínio e a hospedagem ficam no seu nome e são pagos diretamente por você aos fornecedores. A PIVA ajuda na escolha, configuração e publicação."],
-    ["Eu recebo o código do meu site?", "Sim. Em sites e landing pages, o código-fonte está incluído por padrão e é entregue conforme as condições do projeto."],
-    ["Quem faz alterações depois da entrega?", "A PIVA pode fazer. Você envia o pedido para {email}, a gente avalia e envia um orçamento. Depois da aprovação, a alteração é executada conforme o novo escopo."],
-    ["Existe suporte depois da entrega?", "Se algo não funcionar como foi combinado no escopo, a PIVA avalia e corrige conforme as condições aplicáveis ao projeto. Novas alterações e evoluções são tratadas separadamente."],
-    ["Eu preciso entender de tecnologia?", "Você não precisa entender de tecnologia. A gente cuida da parte técnica e trabalha com as informações que você conhece melhor: as do seu negócio."]
-  ],
 
   coverage: "Em São Paulo, podemos atender na sua empresa ou em local combinado. No restante do Brasil, atendemos a distância.",
   footerServices: "Sites • Landing Pages • Sistemas • Automações",
@@ -128,8 +80,7 @@ module.exports = {
         { title: "Catálogo de produtos", text: "Todos os produtos PIVA em um só lugar.", href: "produtos.html#catalogo" }
       ]}
     ]},
-    { id: "processo", label: "Como trabalhamos", href: "./#processo" },
-    { id: "faq", label: "FAQ", href: "./#faq" }
+    { id: "processo", label: "Como funciona", href: "./#processo" }
   ],
 
   products: {

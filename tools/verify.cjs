@@ -14,10 +14,16 @@ for (const url of urls) {
   assert.doesNotMatch(doc.body.textContent, /Computer Performance/i, url);
   assert(!doc.querySelector('#performance, a[href$="#performance"], a[href*="Computer%20Performance"]'), url);
   if (name === '/') {
-    const shots = [...doc.querySelectorAll('.car__stage img')];
-    assert(shots.length > 0 && shots.length === doc.querySelectorAll('.car__stage').length * 2 - doc.querySelectorAll('.car__stage--solo').length);
-    assert(!/evento/i.test(doc.getElementById('proj-fabiano').closest('.car').outerHTML), 'O cartão do Fabiano não cita o evento');
+    const shots = [...doc.querySelectorAll('.case__shot img')];
+    assert(shots.length > 0 && shots.length === doc.querySelectorAll('.case').length);
     assert.equal(new Set(shots.map(img => img.alt.trim())).size, shots.length, 'Descrições repetidas');
+    // Home enxuta: cinco blocos, um título de cada, sem FAQ e sem o card do Fabiano.
+    assert.deepEqual([...doc.querySelectorAll('main section[id]')].map(el => el.id), ['topo','solucoes','projetos','processo','contato']);
+    assert(!doc.getElementById('proj-fabiano') && !doc.getElementById('faq'));
+    assert.equal(doc.querySelectorAll('.route .node').length, doc.querySelectorAll('.step').length);
+    assert.equal(doc.querySelectorAll('main a[href^="mailto:"]').length, 1, 'E-mail só no contato');
+    assert.equal(doc.querySelectorAll('main a[href*="instagram.com"]').length, 1, 'Instagram só no contato');
+    assert(doc.querySelectorAll('main a.cta[href*="wa.me"]').length === 3, 'WhatsApp na abertura, depois dos projetos e no fechamento');
   }
   if (['/', '/produtos.html', '/criacao-de-sites/', '/privacidade/'].includes(name)) {
     const meta = key => doc.querySelector('meta['+(key.startsWith('og:')?'property':'name')+'="'+key+'"]')?.content;
@@ -31,6 +37,15 @@ for (const url of urls) {
   assert.equal(doc.querySelector('link[rel=canonical]').href,url);
   assert(!doc.querySelector('meta[name=robots][content*=noindex]'));
   assert.equal(doc.querySelectorAll('main h1').length,1,url);
+  // Conversão: todo link do WhatsApp leva uma mensagem que diz de onde a pessoa veio.
+  for (const a of doc.querySelectorAll('a[href*="wa.me"]')) assert.match(decodeURIComponent(a.href), /\?text=Olá! Vim pelo site da PIVA e quero /, url+' '+a.href);
+  if (name !== '/privacidade/') {
+    const fab = doc.querySelectorAll('a.fab');
+    assert.equal(fab.length, 1, url+' sem o botão flutuante');
+    assert.equal(fab[0].getAttribute('aria-label'), 'Falar com a PIVA no WhatsApp');
+    assert.equal(doc.querySelectorAll('.site-header a[href*="instagram.com"], .site-footer a[href*="instagram.com"]').length, 2, url);
+    assert(!doc.querySelector('.hud, .progress'), url);
+  }
   assert.equal(doc.querySelectorAll('script[data-website-id]').length,1,url);
   const policy = doc.querySelector('meta[http-equiv="Content-Security-Policy"]').content;
   assert.match(policy,/script-src 'self'; connect-src 'self' https:\/\/gateway\.umami\.is;/,url);
