@@ -119,3 +119,23 @@ Conferência:
 - Nenhum texto novo cita escritório, sede, bairro, horário ou prazo. As duas menções a "bairro" que já existiam falam do negócio do cliente.
 - `npm test` passa. Nenhuma rolagem lateral nem erro em 320, 768 e 1366 px. O rodapé fica legível em 320 px.
 - Dado estruturado (parte Backend da especificação): não foi mexido.
+
+## Integração com a `main` (28/12/2026)
+
+A `main` (`246fbe8`, com a origem do Umami e o atalho `/ig/`) entrou nesta branch por merge. O único conflito foi em Privacidade: ficaram a CSP e os arquivos próprios desta branch e o `umami.js?v=2` da `main`. Nada foi publicado em produção.
+
+| Item | Situação |
+|---|---|
+| Fabiano | Aprovado pelo Paulo em 28/12. Captura recortada, sem nome do evento e sem data, cartão sem celular e texto novo. O exemplo de Landing pages também deixou de citar o evento. As capturas antigas saíram do site. |
+| Atalho `/ig/` | Já estava na `main` e veio no merge. |
+| Cache | `site.css` e `site.js` em `?v=2.1.0`; `styles.css` (404) em `?v=1.1.0`. |
+| Testes | `npm run build` e `npm test` passam, com os testes de privacidade e de origem. O teste agora impede o cartão do Fabiano de citar o evento. |
+
+Conferência no staging (`d4bde77`), com Chromium, em 320, 768 e 1366 px, nas 12 páginas:
+
+- HTTP 200, `noindex`, nenhuma chamada ao Umami, nenhum erro e nenhuma rolagem lateral. Endereço inexistente responde 404.
+- Nenhuma menção a Computer Performance no HTML. Texto do atendimento presencial nos lugares da especificação.
+- Imagem de 1200 x 630 em Início, Produtos, Criação de sites e Privacidade. Nenhuma captura sem descrição. `favicon.ico` responde 200.
+- Título, descrição, H1 e canônica idênticos aos do site no ar nas 11 páginas do sitemap, comparados por script.
+
+Não testado: aparelho real, Safari, Firefox e leitor de tela.
