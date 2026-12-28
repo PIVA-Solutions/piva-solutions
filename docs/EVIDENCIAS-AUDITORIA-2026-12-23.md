@@ -139,3 +139,7 @@ Conferência no staging (`d4bde77`), com Chromium, em 320, 768 e 1366 px, nas 12
 - Título, descrição, H1 e canônica idênticos aos do site no ar nas 11 páginas do sitemap, comparados por script.
 
 Não testado: aparelho real, Safari, Firefox e leitor de tela.
+
+### Publicação (28/12/2026)
+
+O Paulo deu o OK e a branch entrou na `main` em `243b06e`. Conferência em `https://pivasolutions.com.br/` com o mesmo script do staging: 12 páginas em 320, 768 e 1366 px, sem problema. As 11 páginas do sitemap estão sem `noindex` e com o Umami ligado (envios interceptados no teste, sem contar visita). Títulos, descrições, H1 e canônicas iguais aos de antes da publicação. `/ig/` leva à página inicial com as UTMs e gera um envio. As capturas antigas do Fabiano respondem 404.
