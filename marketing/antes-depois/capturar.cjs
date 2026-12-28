@@ -20,7 +20,7 @@ const rolar = p => p.evaluate(async () => { for (let y = 0; y < document.body.sc
       await p.waitForTimeout(nome === 'home' ? 7000 : 1200);
       if (nome === 'home') {
         await p.screenshot({ path: path.join(out, `${w}-home-01-abertura.png`) }); n++;
-        const ids = await p.evaluate(() => [...document.querySelectorAll('main > section[id]')].map(s => s.id).filter(id => id));
+        const ids = await p.evaluate(() => [...document.querySelectorAll('main section[id]')].map(s => s.id).filter(id => id));
         let i = 2;
         for (const id of ids) { await p.evaluate(id => { const s = document.getElementById(id); scrollTo(0, s.getBoundingClientRect().top + scrollY - 72); }, id);
           await p.waitForTimeout(900); await p.screenshot({ path: path.join(out, `${w}-home-${String(i++).padStart(2, '0')}-${id}.png`) }); n++; }

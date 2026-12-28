@@ -16,3 +16,20 @@ O retrato do "antes", no celular:
 Por que vamos mudar: tem informação demais disputando a atenção, e quem chega não encontra o caminho para falar com a gente. A nova versão vai dizer menos, com mais clareza, e deixar o WhatsApp sempre à mão.
 
 Nada mudou no site ainda. As próximas entradas entram a cada mudança aprovada.
+
+## 28/12/2026 — Primeira rodada: a página inicial em cinco blocos
+
+Situação: no ar só no endereço de teste, aguardando a aprovação do Paulo. O site oficial continua como estava.
+
+O que mudou:
+- A página inicial passou de nove seções para cinco: abertura, o que a PIVA faz, trabalho real, como funciona e contato.
+- No celular, foi de quase 12 telas de rolagem para menos de 7, e de cerca de mil palavras para pouco mais de 300.
+- O "P" da marca virou o caminho da página: a linha avança conforme a pessoa rola e acende site, sistema e automação, um de cada vez.
+- O botão "Falar com a PIVA" aparece na abertura, depois dos projetos e no fechamento.
+- Um botão discreto do WhatsApp acompanha a rolagem em todas as páginas, depois da abertura.
+- O Instagram ganhou um ícone no topo de todas as páginas.
+- Toda conversa aberta pelo site já chega no WhatsApp dizendo de onde a pessoa veio.
+
+Por que mudou: cada tela agora diz uma coisa só, e o caminho para falar com a gente está sempre à vista.
+
+O que saiu: o terminal animado, a seção de problemas, o "para quem é", os diferenciais, as perguntas frequentes, os filtros de projetos e a barra de progresso do topo. As dúvidas agora são respondidas na conversa pelo WhatsApp.
