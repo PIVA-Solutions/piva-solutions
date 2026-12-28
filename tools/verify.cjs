@@ -48,3 +48,21 @@ for (const [url,doc] of pages) {
 }
 console.log(pages.size+' páginas verificadas');
 require('./verify-umami.cjs');
+
+// A mesma página de atalho funciona na raiz e na subpasta da prévia.
+const shortcut = fs.readFileSync(path.join(root, 'ig/index.html'), 'utf8');
+const campaign = '?utm_source=instagram&utm_medium=social&utm_campaign=institucional&utm_content=bio';
+for (const base of ['https://pivasolutions.com.br/', 'https://piva-solutions.github.io/piva-solutions-staging/origem-umami/']) {
+  const { window } = new JSDOM(shortcut, { url: base + 'ig/?utm_source=outro&next=ignorar' });
+  const doc = window.document;
+  assert.equal(doc.querySelector('meta[name=robots]').content, 'noindex');
+  assert.equal(doc.querySelector('meta[name=referrer]').content, 'no-referrer');
+  assert.equal(doc.querySelector('script, [data-website-id]'), null);
+  const refresh = doc.querySelector('meta[http-equiv=refresh]').content;
+  assert(refresh.startsWith('0; url='));
+  assert.equal(new URL(refresh.slice(7), doc.URL).href, base + campaign);
+  assert.equal(doc.querySelector('a[rel~=noreferrer]').href, base + campaign);
+  window.close();
+}
+assert(!urls.some(url => /^\/ig(?:\/|$)/.test(new URL(url).pathname)));
+console.log('OK: atalho da bio, destino fixo, fallback, noindex e sitemap.');
