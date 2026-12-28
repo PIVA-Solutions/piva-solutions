@@ -51,8 +51,11 @@ Código do site institucional da PIVA Solutions, publicado com GitHub Pages.
 
 ```
 piva-solutions/
-├── site/                         # conteúdo publicado (HTML + CSS estáticos)
+├── site/                         # conteúdo publicado (resultado do build)
+│   └── assets/                   # estilos, scripts, marca e capturas dos projetos
+├── tools/                        # fontes e scripts: build, conferência e staging
 ├── docs/                         # documentação do repositório
+├── package.json                  # comandos npm run build e npm test
 └── .github/workflows/
     └── deploy-pages.yml          # publicação automática do site/ no GitHub Pages
 ```

@@ -1,11 +1,9 @@
 const WA = "https://wa.me/5511912418550";
 const MSG_DIGITAL = "?text=Ol%C3%A1%2C%20PIVA%21%20Quero%20conversar%20sobre%20a%20presen%C3%A7a%20digital%20do%20meu%20neg%C3%B3cio.";
-const MSG_PERF = "?text=Ol%C3%A1%2C%20PIVA%21%20Quero%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os%20de%20Computer%20Performance.";
 
 module.exports = {
   links: {
     whatsapp: WA + MSG_DIGITAL,
-    whatsappPerf: WA + MSG_PERF,
     whatsappPlain: WA,
     email: "mailto:contato@pivasolutions.com.br",
     emailAddress: "contato@pivasolutions.com.br",
@@ -77,14 +75,6 @@ module.exports = {
     note: "Condições de suporte, correções e continuidade são combinadas conforme o escopo de cada projeto."
   },
 
-  perf: {
-    label: "Serviço complementar",
-    title: "Computer Performance",
-    text: "Formatação, otimização e configuração para deixar o computador do seu negócio mais estável, organizado e preparado para o dia a dia.",
-    trust: ["Somente softwares e licenças legítimas.", "Backup combinado antes de começar."],
-    scope: "Atuação na parte lógica (software). Reparo e manutenção física de hardware não fazem parte do serviço."
-  },
-
   why: {
     label: "Diferenciais",
     title: "Por que a PIVA",
@@ -97,11 +87,11 @@ module.exports = {
 
   contact: {
     title: "Vamos conversar sobre o seu projeto.",
-    text: "A PIVA fica em São Paulo e atende empresas de todo o Brasil por WhatsApp, e-mail ou telefone. Conte o que você quer resolver e como sua equipe trabalha hoje."
+    text: "Em São Paulo, o atendimento pode ser presencial: vamos até a sua empresa ou combinamos um local de encontro. Para o restante do Brasil, o atendimento é remoto, por WhatsApp, e-mail ou telefone. Conte o que você quer resolver e como sua equipe trabalha hoje."
   },
 
   faq: [
-    ["Preciso estar em São Paulo para contratar a PIVA?", "Não. Nosso atendimento é remoto em todo o Brasil. Você envia os materiais, revisa as entregas por etapas e aprova a versão final online. Se a equipe estiver em outro fuso horário, combinamos os horários de contato."],
+    ["Preciso estar em São Paulo para contratar a PIVA?", "Não. Atendemos todo o Brasil por WhatsApp, e-mail ou telefone. Em São Paulo, também podemos ir até a sua empresa ou combinar um local de encontro. Você envia os materiais, revisa as entregas por etapas e aprova a versão final online. Se a equipe estiver em outro fuso horário, combinamos os horários de contato."],
     ["Preciso fornecer textos e fotos?", "Sim. As informações do seu negócio, como serviços, preços, contatos, fotos e materiais, vêm de você. A gente organiza, melhora a clareza e adapta para o site. Uma rodada de revisão textual está incluída e você aprova o conteúdo antes da publicação."],
     ["Domínio e hospedagem ficam no meu nome?", "Sim. O domínio e a hospedagem ficam no seu nome e são pagos diretamente por você aos fornecedores. A PIVA ajuda na escolha, configuração e publicação."],
     ["Eu recebo o código do meu site?", "Sim. Em sites e landing pages, o código-fonte está incluído por padrão e é entregue conforme as condições do projeto."],
@@ -110,8 +100,8 @@ module.exports = {
     ["Eu preciso entender de tecnologia?", "Você não precisa entender de tecnologia. A gente cuida da parte técnica e trabalha com as informações que você conhece melhor: as do seu negócio."]
   ],
 
-  coverage: "São Paulo, SP · Atendimento remoto em todo o Brasil",
-  footerServices: "Sites • Landing Pages • Sistemas • Automações • Computer Performance",
+  coverage: "Em São Paulo, podemos atender na sua empresa ou em local combinado. No restante do Brasil, atendemos a distância.",
+  footerServices: "Sites • Landing Pages • Sistemas • Automações",
 
   megaMenu: [
     { id: "solucoes", label: "Soluções", columns: [
@@ -126,8 +116,7 @@ module.exports = {
       ]},
       { heading: "Outras soluções", items: [
         { title: "Sites para barbearias", text: "Cortes, equipe e reservas.", href: "sites-para-barbearias/" },
-        { title: "Sites para clínicas de estética", text: "Serviços, avaliações e agenda.", href: "sites-para-clinicas-de-estetica/" },
-        { title: "Computer Performance", text: "Formatação, otimização e configuração — parte lógica (software).", href: "./#performance" }
+        { title: "Sites para clínicas de estética", text: "Serviços, avaliações e agenda.", href: "sites-para-clinicas-de-estetica/" }
       ]}
     ], proposedTexts: true },
     { id: "produtos", label: "Produtos", proposed: true, columns: [
@@ -185,28 +174,36 @@ module.exports = {
     titleAccent: "pela PIVA.",
     lead: "Sites, landing pages e plataformas: clique para visitar cada um.",
     items: [
-      { id: "karen", name: "Karen Mathias", kind: "Portfólio", group: "clientes", status: "No ar",
+      { id: "karen", shots: { desk: "Página inicial do portfólio de Karen Mathias no computador, com o título Portfólio e a foto dela gravando com um celular no tripé", mob: "Portfólio de Karen Mathias no celular, com a foto dela, os contatos e o botão Fale comigo" },
+        name: "Karen Mathias", kind: "Portfólio", group: "clientes", status: "No ar",
         text: "Quem procura uma profissional de social media pode comparar projetos de design e assistir aos vídeos no próprio portfólio.",
         url: "https://karenmathias.com.br", host: "karenmathias.com.br" },
-      { id: "rg", name: "RG Performance", kind: "Landing page", group: "clientes", status: "No ar",
+      { id: "rg", shots: { desk: "Página de venda do programa RG Performance no computador, com foto de jogo de futebol e botão para começar a treinar", mob: "Página do RG Performance no celular, com foto de jogo, a chamada do programa e a apresentação do treino" },
+        name: "RG Performance", kind: "Landing page", group: "clientes", status: "No ar",
         text: "Página de venda do programa de treino baseado nos métodos que Renan Guedes usa como jogador profissional.",
         url: "https://renanguedes.com.br", host: "renanguedes.com.br" },
-      { id: "delicatto", name: "Espaço Delicatto", kind: "Site + agenda", group: "clientes", status: "Em homologação",
+      { id: "delicatto", shots: { desk: "Site do Espaço Delicatto no computador, com a frase Cuidado que se sente na pele e os botões de agendamento e de serviços", mob: "Site do Espaço Delicatto no celular, com a frase de abertura e o botão Agendar online" },
+        name: "Espaço Delicatto", kind: "Site + agenda", group: "clientes", status: "Em homologação",
         text: "Em Itaquera, São Paulo, a cliente consulta os valores dos serviços de depilação e escolhe um horário sem sair do site. Demonstração com horários fictícios.",
         url: "https://delicatto.pivasolutions.com.br", host: "delicatto.pivasolutions.com.br" },
-      { id: "fabiano", name: "Fabiano", kind: "Página de evento", group: "clientes", status: "Em homologação",
-        text: "Inscrição para um evento ao vivo sobre carreira no futebol, com quiz e painel de inscritos.",
+      { id: "fabiano", shots: { desk: "Página de captação do Fabiano sobre o mercado do futebol, com formulário de e-mail e WhatsApp" },
+        name: "Fabiano", kind: "Página de captação", group: "clientes", status: "Em homologação",
+        text: "Página de captação sobre o mercado do futebol, com formulário de cadastro, quiz e painel de inscritos.",
         url: "https://fabiano.pivasolutions.com.br", host: "fabiano.pivasolutions.com.br" },
-      { id: "fmil", name: "FMil Sports", kind: "Site institucional", group: "clientes", status: "Em homologação",
+      { id: "fmil", shots: { desk: "Site da FMil Sports no computador, com a frase Carreiras que vão além dos 90 minutos e o botão Ver atletas", mob: "Site da FMil Sports no celular, com a frase de abertura e o botão Ver atletas" },
+        name: "FMil Sports", kind: "Site institucional", group: "clientes", status: "Em homologação",
         text: "Agência de gerenciamento de carreira de atletas de futebol, com os atletas representados.",
         url: "https://fmil.pivasolutions.com.br", host: "fmil.pivasolutions.com.br" },
-      { id: "dominari", phoneSrcset: "assets/projetos/dominari-phone.png 1x, assets/projetos/dominari-phone@2x.png 2x, assets/projetos/dominari-mob.jpg 3x", name: "Dominari Barber Club", kind: "Site + agenda", group: "clientes", status: "Em homologação",
+      { id: "dominari", shots: { desk: "Site da barbearia Dominari Barber Club no computador, com o logo dourado e o botão Agendar horário", mob: "Site da Dominari Barber Club no celular, com o logo dourado e os botões de agendamento e de serviços" },
+        phoneSrcset: "assets/projetos/dominari-phone.png 1x, assets/projetos/dominari-phone@2x.png 2x, assets/projetos/dominari-mob.jpg 3x", name: "Dominari Barber Club", kind: "Site + agenda", group: "clientes", status: "Em homologação",
         text: "Barbearia na Penha, em São Paulo. Escolha de serviços e barbeiro, com horários fictícios na demonstração.",
         url: "https://dominari.pivasolutions.com.br", host: "dominari.pivasolutions.com.br" },
-      { id: "piva-motors", name: "PIVA Motors", kind: "Produto PIVA", group: "produtos", status: "Demonstração",
+      { id: "piva-motors", shots: { desk: "Demonstração do PIVA Motors no computador, com um carro em destaque, o preço e a alavanca de câmbio que troca o veículo", mob: "Demonstração do PIVA Motors no celular, com o carro em destaque e o botão Ver carros disponíveis" },
+        name: "PIVA Motors", kind: "Produto PIVA", group: "produtos", status: "Demonstração",
         text: "Plataforma para concessionárias e lojas de veículos: estoque pesquisável, administração e dashboard.",
         url: "https://piva-motors.pivasolutions.com.br", host: "piva-motors.pivasolutions.com.br", more: "produtos.html#piva-motors" },
-      { id: "agenda", name: "PIVA Agenda", kind: "Produto PIVA", group: "produtos", status: "Demonstração",
+      { id: "agenda", shots: { desk: "Painel do PIVA Agenda no computador, com calendário de dezembro e horários fictícios do dia", mob: "Painel do PIVA Agenda no celular, com as abas do painel e o calendário de dezembro" },
+        name: "PIVA Agenda", kind: "Produto PIVA", group: "produtos", status: "Demonstração",
         text: "Painel de agendamentos, serviços, equipe e repasses. A prévia mostra horários fictícios.",
         url: "https://agenda.pivasolutions.com.br/", host: "agenda.pivasolutions.com.br", more: "piva-agenda/" }
     ]

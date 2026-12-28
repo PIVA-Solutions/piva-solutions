@@ -35,6 +35,38 @@ const questions = {
   [clinic]: ['Como orientar quem ainda não sabe qual serviço escolher?', 'Ofereça um caminho para pedir uma avaliação e outro para reservar uma sessão já definida. No exemplo do Espaço Delicatto, em Itaquera, a cliente consulta serviços e valores antes de escolher um horário de demonstração.']
 };
 const outputs = new Map();
+// Imagem de compartilhamento da marca. As páginas com captura de projeto mantêm a própria imagem.
+const share = { keys: ['', products, sites, 'privacidade/'], file: 'assets/img/compartilhar-piva-1200x630.jpg', width: 1200, height: 630,
+  alt: 'Logo da PIVA Solutions com a frase Criação de sites, sistemas e automações' };
+// A mesma política das páginas geradas pelo layout.
+const csp = "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://gateway.umami.is; object-src 'none'; base-uri 'self'; form-action 'none'";
+function shareImage(doc) {
+  doc.querySelectorAll('[property="og:image:width"],[property="og:image:height"]').forEach(el=>el.remove());
+  const url = base+share.file;
+  const image = doc.querySelector('[property="og:image"]');
+  image.content = url;
+  image.insertAdjacentHTML('afterend','\n  <meta property="og:image:width" content="'+share.width+'">\n  <meta property="og:image:height" content="'+share.height+'">');
+  doc.querySelector('[property="og:image:alt"]').content = share.alt;
+  doc.querySelector('[name="twitter:card"]').content = 'summary_large_image';
+  doc.querySelector('[name="twitter:image"]').content = url;
+  doc.querySelector('[name="twitter:image:alt"]').content = share.alt;
+}
+// favicon.ico (16, 32 e 48 px) feito do símbolo do site, para quem pede o endereço direto.
+async function favicon() {
+  const sizes = [16,32,48];
+  const images = await Promise.all(sizes.map(w=>sharp(path.join(root,'assets/img/symbol-piva-180.png')).resize(w,w).png().toBuffer()));
+  const head = Buffer.alloc(6+16*sizes.length);
+  head.writeUInt16LE(1,2); head.writeUInt16LE(sizes.length,4);
+  let offset = head.length;
+  images.forEach((data,i)=>{
+    const at = 6+16*i;
+    head.writeUInt8(sizes[i],at); head.writeUInt8(sizes[i],at+1);
+    head.writeUInt16LE(1,at+4); head.writeUInt16LE(32,at+6);
+    head.writeUInt32LE(data.length,at+8); head.writeUInt32LE(offset,at+12);
+    offset += data.length;
+  });
+  fs.writeFileSync(path.join(root,'favicon.ico'),Buffer.concat([head,...images]));
+}
 async function pictures(doc, prefix) {
   for (const img of doc.querySelectorAll('main img[src$=".jpg"]')) {
     const src = img.getAttribute('src').replace(/^\.\.\//,'');
@@ -89,8 +121,12 @@ async function build(key) {
   if(key==='privacidade/') {
     doc.querySelectorAll('[href^="/"]').forEach(a=>a.setAttribute('href','..'+a.getAttribute('href')));
     doc.querySelector('main > a.brand')?.remove();
-    doc.querySelector('link[href$="crumbs.css"]')?.remove();
-    if(!doc.querySelector('#crumb-style')) doc.head.insertAdjacentHTML('beforeend','<style id="crumb-style">'+fs.readFileSync(path.join(__dirname,'crumbs.css'),'utf8')+'</style>');
+    // Estilo e script em arquivos próprios, para a página aceitar a mesma CSP das outras.
+    const css = ['privacidade.css','crumbs.css'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8').replace(/\r\n/g,'\n').trim()+'\n').join('\n');
+    fs.writeFileSync(path.join(root,'assets/css/privacidade.css'),css);
+    doc.querySelectorAll('style,link[href*="privacidade.css"],script[src*="privacidade.js"],script:not([src]):not([type]),meta[http-equiv]').forEach(el=>el.remove());
+    doc.querySelector('link[rel=canonical]').insertAdjacentHTML('afterend','\n<meta http-equiv="Content-Security-Policy" content="'+csp+'">');
+    doc.querySelector('link[rel=apple-touch-icon]').insertAdjacentHTML('afterend','\n<link rel="stylesheet" href="../assets/css/privacidade.css?v=1">\n<script src="../assets/js/privacidade.js?v=1" defer=""></script>');
   } else {
     // Mantém o conteúdo editorial das páginas de serviço e recria só o layout compartilhado.
     const main=related[key] ? doc.querySelector('main#conteudo') : null;
@@ -115,11 +151,12 @@ async function build(key) {
     }
     await pictures(doc,prefix==='./' ? '' : prefix);
   }
+  if(share.keys.includes(key)) shareImage(doc);
   if(key) breadcrumbs(doc,key,prefix);
-  const html=dom.serialize().replace(/(assets\/(?:css\/site\.css|js\/site\.js))\?v=[\d.]+/g,'$1?v=2.0.0')
+  const html=dom.serialize().replace(/(assets\/(?:css\/site\.css|js\/site\.js))\?v=[\d.]+/g,'$1?v=2.1.0')
     .replace(/<\/section>(?=<section)/g,'</section>\n').replace(/<\/header>\s*/,'</header>\n')
     .replace(/<\/main>\s*/,'</main>\n').replace(/<\/body>\s*/,'</body>\n');
   fs.writeFileSync(file,html.replace(/^[ \t]*\r?\n/gm,'').replace(/[ \t]+$/gm,'').trim()+'\n');
   dom.window.close();
 }
-(async()=>{for(const key of Object.keys(names)) await build(key)})().catch(err=>{console.error(err);process.exitCode=1});
+(async()=>{await favicon();for(const key of Object.keys(names)) await build(key)})().catch(err=>{console.error(err);process.exitCode=1});

@@ -193,13 +193,13 @@ module.exports = function layout(document) {
     const track = h("ul", { class: "garage__track", id: "garage-track", tabindex: "0", "aria-label": "Projetos (role para o lado)" },
       P.items.map((p, i) => h("li", { class: "bay", "data-group": p.group, vars: { "--i": i } },
         h("article", { class: "car lg-target", "aria-labelledby": "proj-" + p.id },
-          h("div", { class: "car__stage", "aria-hidden": "true" },
-            h("span", { class: "car__grid" }),
+          h("div", { class: "car__stage" + (p.shots.mob ? "" : " car__stage--solo") },
+            h("span", { class: "car__grid", "aria-hidden": "true" }),
             h("div", { class: "car__screen" },
-              h("span", { class: "car__bar" }, h("i"), h("i"), h("i"), h("span", { class: "car__url", text: p.host })),
-              h("img", { src: "assets/projetos/" + p.id + "-desk.jpg", width: "1440", height: "900", alt: "", loading: "lazy", decoding: "async" })),
-            h("div", { class: "car__phone" }, h("img", { srcset: p.phoneSrcset, src: "assets/projetos/" + p.id + "-mob.jpg", width: "390", height: "844", alt: "", loading: "lazy", decoding: "async" })),
-            h("span", { class: "car__floor" })),
+              h("span", { class: "car__bar", "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("span", { class: "car__url", text: p.host })),
+              h("img", { src: "assets/projetos/" + p.id + "-desk.jpg", width: "1440", height: "900", alt: p.shots.desk, loading: "lazy", decoding: "async" })),
+            p.shots.mob && h("div", { class: "car__phone" }, h("img", { srcset: p.phoneSrcset, src: "assets/projetos/" + p.id + "-mob.jpg", width: "390", height: "844", alt: p.shots.mob, loading: "lazy", decoding: "async" })),
+            h("span", { class: "car__floor", "aria-hidden": "true" })),
           h("div", { class: "car__info" },
             h("p", { class: "car__meta" }, h("span", { class: "car__kind", text: p.kind }), h("span", { class: "chip " + ({ "No ar": "chip--live", "Em homologação": "chip--stage" }[p.status] || "chip--demo"), text: p.status })),
             h("h3", { class: "car__name", id: "proj-" + p.id, text: p.name }),
@@ -262,20 +262,6 @@ module.exports = function layout(document) {
           h("h3", { class: "pillar__title", text: t }), h("p", { text: d }))))));
   }
 
-  function perf() {
-    const P = C.perf;
-    return h("section", { class: "scene perf", id: "performance", "aria-labelledby": "perf-title", tabindex: "-1", "data-stop": "Computer Performance" },
-      h("div", { class: "wrap perf__row" },
-        h("div", { class: "perf__icon", "aria-hidden": "true" }, icon(["M4 5h16v11H4z", "M8 20h8", "M12 16v4", "M8 12l2.5-3 2 2L16 8"])),
-        h("div", { class: "perf__body" },
-          h("p", { class: "km km--muted" }, h("span", { class: "km__t", text: P.label })),
-          h("h2", { class: "perf__title", id: "perf-title", text: P.title }),
-          h("p", { text: P.text }),
-          h("ul", { class: "perf__trust" }, P.trust.map((t) => h("li", null, check(), t))),
-          h("p", { class: "perf__scope", text: P.scope })),
-        btn("Falar com a PIVA", C.links.whatsappPerf, " sobre Computer Performance no WhatsApp (abre em nova aba)", "ghost")));
-  }
-
   function contact() {
     return h("section", { class: "scene finish", id: "contato", "aria-labelledby": "contact-title", tabindex: "-1", "data-stop": "Contato" },
       h("div", { class: "finish__glow", "aria-hidden": "true" }),
@@ -324,6 +310,7 @@ module.exports = function layout(document) {
 
   function productsPage() {
     const P = C.products;
+    const shotId = (p) => p.id === "piva-agenda" ? "agenda" : p.id;
     const head = proposed(h("section", { class: "hero hero--page scene", id: "topo", "aria-labelledby": "products-title", "data-stop": "Produtos" },
       h("div", { class: "hero__beams", "aria-hidden": "true" }, h("span", { class: "beam beam--l" }), h("span", { class: "beam beam--r" })),
       h("div", { class: "wrap" },
@@ -337,7 +324,7 @@ module.exports = function layout(document) {
         km(1, "Catálogo"),
         h("h2", { class: "title title--md", id: "catalog-title", text: "Catálogo de produtos" }),
         h("ul", { class: "catalog__grid" }, P.catalog.map((p) => proposed(h("li", { class: "product lg-target" },
-          h("div", { class: "product__shot", "aria-hidden": "true" }, h("img", { src: "assets/projetos/" + (p.id === "piva-agenda" ? "agenda" : p.id) + "-desk.jpg", width: "1440", height: "900", alt: "", loading: "lazy" })),
+          h("div", { class: "product__shot" }, h("img", { src: "assets/projetos/" + shotId(p) + "-desk.jpg", width: "1440", height: "900", alt: C.projects.items.find((x) => x.id === shotId(p)).shots.desk, loading: "lazy" })),
           h("div", { class: "product__body" },
             h("p", { class: "car__meta" }, h("span", { class: "car__kind", text: p.segment }), h("span", { class: "chip chip--soft", text: p.status })),
             h("h3", { class: "product__name", id: p.id, tabindex: "-1", text: p.name }),
@@ -396,7 +383,7 @@ module.exports = function layout(document) {
 
   const main = body.querySelector("main#conteudo") || h("main", { id: "conteudo" });
   if (page === "produtos") main.append(...productsPage());
-  if (page === "home") main.append(hero(), problem(), solutions(), projects(), audience(), process(), why(), perf(), contact(), faq());
+  if (page === "home") main.append(hero(), problem(), solutions(), projects(), audience(), process(), why(), contact(), faq());
 
   const stops = [...main.querySelectorAll("[data-stop]")].map((el) => ({ id: el.id, label: el.dataset.stop, el }));
   const scenery = h("div", { class: "scenery", "aria-hidden": "true" }, h("span", { class: "scenery__glow" }), h("span", { class: "scenery__grain" }));
