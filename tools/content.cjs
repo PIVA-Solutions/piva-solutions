@@ -32,6 +32,7 @@ module.exports = {
     items: [
       ["karen", "Portfólio de social media, com projetos de design e vídeos."],
       ["rg", "Página de venda do programa de treino de Renan Guedes."],
+      ["delicatto", "Depilação em Itaquera, São Paulo, com valores e agendamento no site."],
       ["dominari", "Barbearia na Penha, em São Paulo, com agendamento no site."],
       ["piva-motors", "Plataforma da PIVA para lojas de veículos: estoque, administração e dashboard."]
     ]
@@ -149,7 +150,7 @@ module.exports = {
         phoneSrcset: "assets/projetos/dominari-phone.png 1x, assets/projetos/dominari-phone@2x.png 2x, assets/projetos/dominari-mob.jpg 3x", name: "Dominari Barber Club", kind: "Site + agenda", group: "clientes", status: "Em homologação",
         text: "Barbearia na Penha, em São Paulo. Escolha de serviços e barbeiro, com horários fictícios na demonstração.",
         url: "https://dominari.pivasolutions.com.br", host: "dominari.pivasolutions.com.br" },
-      { id: "piva-motors", shots: { desk: "Demonstração do PIVA Motors no computador, com um carro em destaque, o preço e a alavanca de câmbio que troca o veículo", mob: "Demonstração do PIVA Motors no celular, com o carro em destaque e o botão Ver carros disponíveis" },
+      { id: "piva-motors", shots: { desk: "Abertura da demonstração do PIVA Motors no computador, com o logo prateado e dourado sobre fundo escuro e o link Ver os carros", mob: "Abertura da demonstração do PIVA Motors no celular, com o logo prateado e dourado e o link Ver os carros" },
         name: "PIVA Motors", kind: "Produto PIVA", group: "produtos", status: "Demonstração",
         text: "Plataforma para concessionárias e lojas de veículos: estoque pesquisável, administração e dashboard.",
         url: "https://piva-motors.pivasolutions.com.br", host: "piva-motors.pivasolutions.com.br", more: "produtos.html#piva-motors" },
