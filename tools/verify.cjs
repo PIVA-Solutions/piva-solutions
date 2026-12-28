@@ -47,3 +47,4 @@ for (const [url,doc] of pages) {
   }
 }
 console.log(pages.size+' páginas verificadas');
+require('./verify-umami.cjs');
