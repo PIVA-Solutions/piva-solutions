@@ -5,6 +5,8 @@ module.exports = {
   links: {
     whatsapp: WA + MSG_DIGITAL,
     whatsappPlain: WA,
+    // Entrada de demonstração: a Lua reconhece esta frase e mostra a automação funcionando.
+    whatsappLua: WA + "?text=" + encodeURIComponent("Olá! Vim pelo site da PIVA e quero ver a automação no WhatsApp funcionando."),
     email: "mailto:contato@pivasolutions.com.br",
     emailAddress: "contato@pivasolutions.com.br",
     instagram: "https://instagram.com/pivasolutionss"
@@ -21,7 +23,7 @@ module.exports = {
     steps: [
       { n: "01", label: "Site", text: "Seu negócio no digital, com uma presença profissional que leva o cliente até você.", link: "Criação de sites", href: "criacao-de-sites/" },
       { n: "02", label: "Sistema", text: "Quando a rotina pede mais do que um site, um sistema sob medida organiza a operação.", link: "Sistemas sob medida", href: "desenvolvimento-de-sistemas/" },
-      { n: "03", label: "Automação", text: "Tarefas repetitivas passam a rodar sozinhas, integradas às ferramentas que você já usa.", link: "Automação de processos", href: "automacoes/" }
+      { n: "03", label: "Automação", text: "Tarefas repetitivas passam a rodar sozinhas, integradas às ferramentas que você já usa.", link: "Automação de processos", href: "automacoes/", demo: "Veja uma funcionando: fale com a Lua, a assistente virtual da PIVA" }
     ]
   },
 

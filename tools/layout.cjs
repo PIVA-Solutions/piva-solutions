@@ -163,6 +163,7 @@ module.exports = function layout(document) {
         h("span", { class: "step__no", "aria-hidden": "true", text: st.n }),
         h("h3", { class: "step__title" }, h("span", { class: "mark" }, h("span", { class: "mark__t", text: st.label }))),
         h("p", { text: st.text }),
+        st.demo ? h("a", Object.assign({ class: "more more--on", href: C.links.whatsappLua }, ext(C.links.whatsappLua)), st.demo, arrow(), h("span", { class: "sr-only", text: " no WhatsApp (abre em nova aba)" })) : null,
         h("a", { class: "more", href: st.href }, st.link, arrow())))));
 
     const work = h("section", { class: "band work", id: "projetos", "aria-labelledby": "work-title", tabindex: "-1" },
