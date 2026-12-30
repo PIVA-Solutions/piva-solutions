@@ -14,10 +14,10 @@ Estado geral em 30/12/2026: tudo abaixo está **no endereço de teste** (https:/
 
 | Medida | Antes (28/12) | Depois (30/12) | Como foi medido |
 |---|---|---|---|
-| Telas de rolagem | 11,6 | 7,3 | altura da página dividida pela altura da tela |
+| Telas de rolagem | 11,6 | 6,7 | altura da página dividida pela altura da tela |
 | Palavras no conteúdo | cerca de 1.000 | 390 | contagem do texto visível |
 | Seções | 9 | 6 | seções com título |
-| Animações em laço no topo | 7 | 0 | contagem no código (o pulso da Rota P só roda no fim do caminho e tem botão de pausa) |
+| Animações em laço na página | 7 | 0 | contagem no código |
 
 Essas medidas descrevem a página. Não medem conversão: ainda não há dado de cliques ou contatos do "depois".
 
@@ -36,16 +36,16 @@ Essas medidas descrevem a página. Não medem conversão: ainda não há dado de
 - **Status:** no endereço de teste, aguardando aprovação.
 - **Pode publicar:** ainda não.
 
-## CV-002 — O "P" da marca virou o caminho da página
+## CV-002 — Soluções em três etapas
 
 - **Data:** 30/12/2026
 - **Página:** inicial
 - **Problema original:** três cartões de solução com ícones, selos e textos longos, mais uma seção só de problemas.
-- **Decisão:** usar a Rota P do laboratório como o único efeito marcante da página.
-- **O que foi feito:** o traço do "P" acompanha a rolagem e acende três etapas: site, sistema e automação, cada uma com uma frase. Na etapa de automação há o convite para testar a Lua no WhatsApp.
-- **Por que (UX):** a marca conduz a leitura e mostra que as soluções são etapas de um mesmo caminho.
+- **Decisão:** mostrar as soluções como etapas de um mesmo caminho.
+- **O que foi feito:** site, sistema e automação, cada um com uma frase e um link. Na etapa de automação há o convite para testar a Lua no WhatsApp. A primeira versão desta seção usava o "P" da marca como desenho; ela foi substituída (ver CV-008).
+- **Por que (UX):** o visitante lê três ideias curtas, na ordem em que um negócio costuma precisar delas.
 - **Capturas:** `whatsapp/` (par "solucoes")
-- **Validação:** com movimento reduzido no aparelho, o caminho aparece completo e parado; o pulso tem botão de pausa.
+- **Validação:** com movimento reduzido no aparelho, as três etapas já aparecem acesas.
 - **Status:** no endereço de teste, aguardando aprovação. A Lua ainda não reconhece a mensagem de demonstração.
 - **Pode publicar:** ainda não.
 
@@ -113,3 +113,18 @@ Essas medidas descrevem a página. Não medem conversão: ainda não há dado de
 - **Validação:** ver a tabela de medidas no início.
 - **Status:** no endereço de teste, aguardando aprovação. As páginas internas ainda têm os blocos do visual anterior.
 - **Pode publicar:** ainda não.
+
+## CV-008 — Saiu o "P" decorativo
+
+- **Data:** 30/12/2026
+- **Página:** inicial
+- **Problema original:** excesso de protagonismo do "P" decorativo. O desenho do "P" ocupava metade da abertura no computador e ficava preso no topo da tela no celular, tirando espaço do texto.
+- **Decisão (aprovada pela PIVA):** remover o elemento, que não tinha função essencial. O logotipo oficial não foi alterado.
+- **O que foi feito:** saíram o desenho do "P", o pulso que corria por ele e o botão de pausar. No lugar ficou uma linha reta e fina que acompanha a rolagem e acende as três etapas, uma de cada vez. O título da abertura cresceu e passou a ser o protagonista.
+- **Objetivo:** mais clareza e mais sofisticação, com menos decoração.
+- **Por que (UX):** no celular, o texto das etapas ganhou a tela inteira; a página deixou de ter qualquer animação em laço.
+- **Capturas:** `p-decorativo/` (abertura e soluções, em 390 e 1440 px)
+- **Resultado da validação:** sem rolagem lateral em 320, 390, 430, 768 e 1440 px; as três etapas acendem até o fim da seção; com movimento reduzido já aparecem acesas; a página inicial no celular foi de 7,3 para 6,7 telas. A avaliação visual do Paulo ainda não aconteceu.
+- **Status:** no endereço de teste, aguardando a validação visual.
+- **Pode publicar:** ainda não. O material de antes × depois só será preparado depois da aprovação.
+

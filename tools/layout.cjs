@@ -126,48 +126,22 @@ module.exports = function layout(document) {
   }
   const waCta = () => cta("Falar com a PIVA", C.links.whatsapp, " no WhatsApp (abre em nova aba)");
 
-  // Rota P: o traço único do P da marca. Decorativa; a mesma informação está na lista de etapas.
-  function route(steps) {
-    const d = "M66 40H240A60 60 0 0 1 240 160H100V258L86 266";
-    const at = [[94, 40, 66, 13, "start"], [300, 100, 262, 104, "end"], [100, 232, 138, 237, "start"]];
-    const node = ([cx, cy]) => {
-      const x = cx - 28, y = cy - 18;
-      return s("g", { class: "node", "data-cx": cx, "data-cy": cy },
-        s("polygon", { class: "node__frame", points: [[x + 8, y], [x + 56, y], [x + 56, y + 36], [x, y + 36], [x, y + 8]].map((p) => p.join(",")).join(" ") }),
-        s("rect", { class: "node__glow", x: x + 7, y: y + 9, width: 42, height: 18, rx: 9 }),
-        s("rect", { class: "node__off", x: x + 10, y: y + 14, width: 36, height: 8, rx: 4 }),
-        s("rect", { class: "node__on", x: x + 10, y: y + 14, width: 36, height: 8, rx: 4 }));
-    };
-    const label = ([, , x, y, anchor], st) => {
-      const el = s("text", { class: "route__lbl", x, y, "text-anchor": anchor }, s("tspan", { class: "route__n" }));
-      el.firstChild.textContent = st.n;
-      el.append(" " + st.label);
-      return el;
-    };
-    return h("div", { class: "route-col", id: "rota" },
-      h("button", { class: "runctl", type: "button", "aria-pressed": "false", text: "Pausar" }),
-      s("svg", { class: "route", viewBox: "0 0 360 290", "aria-hidden": "true", focusable: "false" },
-        s("path", { class: "route__guide", d }), s("path", { class: "route__prog", d }),
-        at.map(node),
-        s("path", { class: "route__trail", d }), s("path", { class: "route__head", d }),
-        steps.map((st, i) => label(at[i], st))));
-  }
-
   function home() {
     const H = C.hero, P = C.path, W = C.work, O = C.how;
-    const open = h("section", { class: "open", id: "topo", "aria-labelledby": "hero-title" },
+    const open = h("section", { class: "wrap open", id: "topo", "aria-labelledby": "hero-title" },
       h("h1", { class: "open__title", id: "hero-title" }, H.title, " ", H.titleAccent),
       h("p", { class: "open__lead", text: H.lead }),
       h("div", { class: "open__actions" }, waCta(), h("a", { class: "more", href: "#projetos" }, H.second, arrow())));
 
-    const steps = h("section", { class: "path", id: "solucoes", "aria-labelledby": "path-title", tabindex: "-1" },
-      h("h2", { class: "label", id: "path-title", text: P.title }),
-      h("ol", { class: "steps" }, P.steps.map((st) => h("li", { class: "step" },
+    const steps = h("section", { class: "band path", id: "solucoes", "aria-labelledby": "path-title", tabindex: "-1" }, h("div", { class: "wrap" },
+      h("h2", { class: "h2", id: "path-title", text: P.title }),
+      // Linha reta de progresso: acompanha a rolagem e acende as etapas, uma de cada vez.
+      h("div", { class: "rail" }, h("span", { class: "rail__line", "aria-hidden": "true" }), h("ol", { class: "steps" }, P.steps.map((st) => h("li", { class: "step" },
         h("span", { class: "step__no", "aria-hidden": "true", text: st.n }),
         h("h3", { class: "step__title" }, h("span", { class: "mark" }, h("span", { class: "mark__t", text: st.label }))),
         h("p", { text: st.text }),
         st.demo ? h("a", Object.assign({ class: "more more--on", href: C.links.whatsappLua }, ext(C.links.whatsappLua)), st.demo, arrow(), h("span", { class: "sr-only", text: " no WhatsApp (abre em nova aba)" })) : null,
-        h("a", { class: "more", href: st.href }, st.link, arrow())))));
+        h("a", { class: "more", href: st.href }, st.link, arrow())))))));
 
     const proj = (id) => C.projects.items.find((x) => x.id === id);
     const shot = (id, p) => h("div", { class: "case__shot" },
@@ -215,7 +189,7 @@ module.exports = function layout(document) {
           h("a", { href: C.links.email }, "Enviar e-mail", h("span", { class: "sr-only", text: " para " + C.links.emailAddress })),
           h("a", Object.assign({ href: C.links.instagram }, ext(C.links.instagram)), icon(IG), "Instagram @pivasolutionss", h("span", { class: "sr-only", text: " (abre em nova aba)" })))));
 
-    return [h("div", { class: "wrap story" }, open, route(P.steps), steps), work, how, trust, end];
+    return [open, steps, work, how, trust, end];
   }
 
   // Botão flutuante do WhatsApp: o script só o mostra depois da abertura da página.

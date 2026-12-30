@@ -23,7 +23,8 @@ for (const url of urls) {
     assert(!/evento/i.test(doc.getElementById('proj-fabiano').closest('.case').textContent), 'O cartão do Fabiano não cita o evento');
     assert.equal(doc.querySelectorAll('.case').length, 8, 'Os oito projetos');
     assert.equal(doc.querySelectorAll('.cases:not(.cases--sm) .case').length, 2, 'Dois destaques, só clientes no ar');
-    assert.equal(doc.querySelectorAll('.route .node').length, doc.querySelectorAll('.step').length);
+    assert(!doc.querySelector('.route, .route-col, .runctl'), 'Sem o P decorativo');
+    assert.equal(doc.querySelectorAll('.rail .step').length, 3);
     assert.equal(doc.querySelectorAll('main a[href^="mailto:"]').length, 1, 'E-mail só no contato');
     assert.equal(doc.querySelectorAll('main a[href*="instagram.com"]').length, 1, 'Instagram só no contato');
     assert(doc.querySelectorAll('main a.cta[href*="wa.me"]').length === 3, 'WhatsApp na abertura, depois dos projetos e no fechamento');

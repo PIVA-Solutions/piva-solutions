@@ -11,13 +11,6 @@
 5. **Benefício:** você entende o que a PIVA faz antes de rolar a página.
 6. **CTA:** Quer um site que diz menos e convence mais? Fale com a PIVA pelo link da bio.
 
-## Reels — "O P que vira caminho" (CV-002)
-
-- **Gancho (2 s):** E se o logo da empresa guiasse a página?
-- **Cenas:** gravação de tela do celular rolando a página inicial, com o "P" acendendo site, sistema e automação.
-- **Texto na tela:** "Site" → "Sistema" → "Automação" → "Cada etapa entra quando o negócio precisa."
-- **Fecho:** Tecnologia para negócios que precisam começar, organizar e evoluir. Link na bio.
-
 ## Carrossel — "O que está no ar e o que é demonstração" (CV-003)
 
 1. **Gancho:** Portfólio honesto: aqui você sabe o que já está publicado.
