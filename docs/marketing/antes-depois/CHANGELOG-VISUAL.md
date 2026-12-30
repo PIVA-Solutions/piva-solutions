@@ -6,6 +6,7 @@ Regras deste arquivo:
 - Uma entrada por mudança, com as capturas nas mesmas dimensões (celular 390 px e computador 1440 px).
 - Nada de número inventado. Só entra métrica que foi medida, e está dito como foi medida.
 - "Pode publicar" só vira **sim** depois da aprovação do Paulo. Print de cliente só com autorização.
+- Status possíveis: IMPLEMENTADO EM STAGING, EM REVISÃO, APROVADO, PUBLICADO EM PRODUÇÃO, e REJEITADO para o que foi testado e descartado. Passar nos testes não é aprovação.
 - As capturas completas ficam em `antes/` (site oficial em 28/12/2026) e `depois/` (endereço de teste em 30/12/2026). Para refazer: `capturar.cjs`.
 
 Estado geral em 30/12/2026: tudo abaixo está **no endereço de teste** (https://staging.pivasolutions.com.br), aguardando aprovação. O site oficial não mudou.
@@ -14,8 +15,8 @@ Estado geral em 30/12/2026: tudo abaixo está **no endereço de teste** (https:/
 
 | Medida | Antes (28/12) | Depois (30/12) | Como foi medido |
 |---|---|---|---|
-| Telas de rolagem | 11,6 | 6,7 | altura da página dividida pela altura da tela |
-| Palavras no conteúdo | cerca de 1.000 | 390 | contagem do texto visível |
+| Telas de rolagem | 11,6 | 6,0 | altura da página dividida pela altura da tela |
+| Palavras no conteúdo | cerca de 1.000 | 564 | contagem do texto visível |
 | Seções | 9 | 6 | seções com título |
 | Animações em laço na página | 7 | 0 | contagem no código |
 
@@ -33,7 +34,7 @@ Essas medidas descrevem a página. Não medem conversão: ainda não há dado de
 - **Por que (UX):** quem chega entende o que a PIVA faz antes de rolar, e só tem um caminho principal.
 - **Capturas:** `home-hero/`
 - **Validação:** sem rolagem lateral em 320, 390, 430, 768 e 1440 px; título único e descrição da página preservados.
-- **Status:** no endereço de teste, aguardando aprovação.
+- **Status:** IMPLEMENTADO EM STAGING.
 - **Pode publicar:** ainda não.
 
 ## CV-002 — Soluções em três etapas
@@ -46,21 +47,19 @@ Essas medidas descrevem a página. Não medem conversão: ainda não há dado de
 - **Por que (UX):** o visitante lê três ideias curtas, na ordem em que um negócio costuma precisar delas.
 - **Capturas:** `whatsapp/` (par "solucoes")
 - **Validação:** com movimento reduzido no aparelho, as três etapas já aparecem acesas.
-- **Status:** no endereço de teste, aguardando aprovação. A Lua ainda não reconhece a mensagem de demonstração.
+- **Status:** IMPLEMENTADO EM STAGING. A Lua ainda não reconhece a mensagem de demonstração.
 - **Pode publicar:** ainda não.
 
-## CV-003 — Portfólio com destaques e galeria
+## CV-003 — Portfólio em destaques e galeria (REJEITADO)
 
 - **Data:** 30/12/2026
 - **Página:** inicial
-- **Problema original:** carrossel lateral com filtros, contador, duas capturas por projeto e textos longos; não ficava claro o que estava no ar e o que era demonstração.
-- **Decisão:** dois destaques e uma galeria separada por situação.
-- **O que foi feito:** em destaque, os dois clientes com site publicado no endereço próprio (Karen Mathias e RG Performance). Depois, "Clientes em homologação" (Espaço Delicatto, Dominari Barber Club, FMil Sports e Fabiano) e "Produtos PIVA em demonstração" (PIVA Motors e PIVA Agenda). Os prints do PIVA Motors foram refeitos.
-- **Por que (UX):** o visitante vê primeiro o que está no ar e entende, sem ler legenda, o que ainda é teste ou demonstração.
-- **Capturas:** `portfolio/`
-- **Validação:** os oito endereços responderam em 30/12/2026; cada imagem tem descrição própria.
-- **Status:** no endereço de teste, aguardando aprovação.
-- **Pode publicar:** ainda não. Antes, confirmar com cada cliente a autorização para aparecer em post.
+- **O que foi testado:** trocar o carrossel por dois destaques e uma galeria separada por situação.
+- **Resultado:** rejeitado pela PIVA. A apresentação ficou "solta": imagem, nome e descrição pareciam peças separadas. A organização da produção era melhor.
+- **O que entrou no lugar:** ver CV-009.
+- **Capturas:** `projetos-carrossel/staging-anterior-*`
+- **Status:** REJEITADO. Não foi para a produção e não deve ser apresentado como melhoria.
+- **Pode publicar:** não.
 
 ## CV-004 — WhatsApp sempre à mão
 
@@ -72,7 +71,7 @@ Essas medidas descrevem a página. Não medem conversão: ainda não há dado de
 - **Por que (UX):** o caminho para conversar está sempre a um toque, sem pop-up e sem aviso falso de "online".
 - **Capturas:** `whatsapp/`
 - **Validação:** área de toque de 56 px; sem animação em laço; continua visível com movimento reduzido; foco de teclado visível.
-- **Status:** no endereço de teste, aguardando aprovação. Falta testar em iPhone de verdade.
+- **Status:** IMPLEMENTADO EM STAGING. Falta testar em iPhone de verdade.
 - **Pode publicar:** ainda não.
 
 ## CV-005 — Instagram visível
@@ -85,20 +84,20 @@ Essas medidas descrevem a página. Não medem conversão: ainda não há dado de
 - **Por que (UX):** quem quer conhecer a PIVA antes de conversar encontra o perfil sem procurar.
 - **Capturas:** `navegacao/`
 - **Validação:** o perfil @pivasolutionss é o canal oficial registrado no projeto e o endereço respondeu em 30/12/2026.
-- **Status:** no endereço de teste, aguardando aprovação.
+- **Status:** IMPLEMENTADO EM STAGING.
 - **Pode publicar:** ainda não.
 
-## CV-006 — Por que confiar
+## CV-006 — Por que confiar, com as perguntas frequentes
 
 - **Data:** 30/12/2026
 - **Página:** inicial
 - **Problema original:** as garantias estavam espalhadas em três seções (diferenciais, para quem é e perguntas frequentes).
-- **Decisão:** juntar em um bloco curto, só com fatos.
-- **O que foi feito:** duas linhas sobre a PIVA e três fatos: domínio e hospedagem no nome do cliente, código-fonte entregue em sites e landing pages, e a parte técnica por conta da PIVA.
-- **Por que (UX):** responde "por que confiar?" sem depoimento inventado e sem número sem fonte.
-- **Capturas:** `depois/390-home-06-confianca.png` (não há um "antes" equivalente; o conteúdo vinha de três seções)
-- **Validação:** os três fatos vêm dos textos já aprovados do site.
-- **Status:** no endereço de teste, aguardando aprovação.
+- **Decisão:** um bloco só, com fatos, sem depoimento inventado.
+- **O que foi feito:** duas linhas sobre a PIVA e, ao lado, as sete perguntas frequentes já aprovadas, fechadas, em lista simples com linhas finas. Uma versão intermediária tinha tirado as perguntas e deixado só três fatos; elas voltaram porque o menu aprovado tem o item "FAQ" e porque o conteúdo é útil para quem pesquisa no Google.
+- **Por que (UX):** responde "por que confiar?" sem ocupar tela: o visitante abre só a pergunta que interessa.
+- **Capturas:** `depois/390-home-06-confianca.png` e `depois/1440-home-06-confianca.png` (o "antes" equivalente é `antes/390-home-10-faq.png`)
+- **Verificação:** celular e computador, abrir e fechar pergunta, foco de teclado.
+- **Status:** IMPLEMENTADO EM STAGING.
 - **Pode publicar:** ainda não.
 
 ## CV-007 — Uma página só, sem costuras
@@ -111,7 +110,7 @@ Essas medidas descrevem a página. Não medem conversão: ainda não há dado de
 - **Por que (UX):** menos coisas pedindo atenção ao mesmo tempo.
 - **Capturas:** `mobile/` (página inteira no celular)
 - **Validação:** ver a tabela de medidas no início.
-- **Status:** no endereço de teste, aguardando aprovação. As páginas internas ainda têm os blocos do visual anterior.
+- **Status:** IMPLEMENTADO EM STAGING. As páginas internas ainda têm os blocos do visual anterior.
 - **Pode publicar:** ainda não.
 
 ## CV-008 — Saiu o "P" decorativo
@@ -125,6 +124,36 @@ Essas medidas descrevem a página. Não medem conversão: ainda não há dado de
 - **Por que (UX):** no celular, o texto das etapas ganhou a tela inteira; a página deixou de ter qualquer animação em laço.
 - **Capturas:** `p-decorativo/` (abertura e soluções, em 390 e 1440 px)
 - **Resultado da validação:** sem rolagem lateral em 320, 390, 430, 768 e 1440 px; as três etapas acendem até o fim da seção; com movimento reduzido já aparecem acesas; a página inicial no celular foi de 7,3 para 6,7 telas. A avaliação visual do Paulo ainda não aconteceu.
-- **Status:** no endereço de teste, aguardando a validação visual.
+- **Status:** EM REVISÃO. A decisão de remover foi aprovada pela PIVA; o resultado visual ainda não foi avaliado.
 - **Pode publicar:** ainda não. O material de antes × depois só será preparado depois da aprovação.
+
+## CV-009 — O carrossel de projetos voltou, com acabamento mais sóbrio
+
+- **Data:** 30/12/2026
+- **Componente:** projetos e produtos, na página inicial
+- **Problema relatado:** a versão em galeria ficou "solta" (CV-003). A PIVA aprovou a organização que está na produção.
+- **Decisão:** recuperar a estrutura da produção e refinar só o acabamento.
+- **O que foi feito:** voltaram o carrossel horizontal, os filtros Todos, Clientes e Produtos PIVA, as setas, o contador de posição e o card único com a tela de computador e a de celular, tipo do projeto, situação real, nome, descrição e o link "Visitar". No acabamento: card com borda fina e canto discreto, sem a grade de fundo, sem brilho no filtro ativo, etiqueta de situação sem pisca-pisca, e o contador agora chega ao último número no fim da lista.
+- **Captura antes:** `projetos-carrossel/producao-390-projetos.png` e `producao-1440-projetos.png` (site oficial, 30/12/2026)
+- **Captura depois:** `projetos-carrossel/staging-novo-390-projetos.png` e `staging-novo-1440-projetos.png` (build local, 30/12/2026, mesmas dimensões)
+- **Verificação no celular (320, 390, 430 px):** os oito projetos; filtros mostram 6 clientes e 2 produtos; setas desabilitam no começo e no fim; contador acompanha; rolagem por toque nativa; nenhum card cortado.
+- **Verificação no computador (768, 1024, 1440 px):** os mesmos pontos, mais as setas do teclado.
+- **Resultado observado:** estrutura igual à da produção, com menos elementos decorativos. A avaliação visual do Paulo ainda não aconteceu.
+- **Status:** IMPLEMENTADO EM STAGING.
+- **Pode publicar:** ainda não. Print de cliente em post só com autorização de cada um.
+
+## CV-010 — Menu do celular: mesma estrutura, linhas mais finas
+
+- **Data:** 30/12/2026
+- **Componente:** menu em tela cheia do celular, em todas as páginas
+- **Problema relatado:** a estrutura está aprovada; as linhas horizontais podiam ser mais premium.
+- **Decisão:** não mexer na estrutura. Refinar só as divisórias e os estados.
+- **O que foi feito:** divisórias de 1 px com degradê metálico discreto, que ganham um toque de ciano só no item aberto ou em foco. Voltaram os cinco itens da produção (Soluções, Produtos, Projetos, Como trabalhamos, FAQ). O anel de porcentagem saiu do cabeçalho. O botão flutuante do WhatsApp some enquanto o menu está aberto. O botão "voltar" do aparelho fecha o menu.
+- **Captura antes:** `menu-mobile/producao-390-menu.png` e `producao-390-menu-aberto.png` (site oficial, 30/12/2026)
+- **Captura depois:** `menu-mobile/staging-novo-390-menu.png` e `staging-novo-390-menu-aberto.png`
+- **Verificação no celular (320, 390, 430, 768 px):** abre e fecha; submenus expandem e recolhem com o estado anunciado ao leitor de tela; a página de trás não rola; o último item é alcançável com os dois submenus abertos; Esc fecha e devolve o foco ao botão; o link FAQ leva à seção.
+- **Verificação no computador:** o menu do computador não mudou.
+- **Resultado observado:** mesma organização da produção. A avaliação visual do Paulo ainda não aconteceu. Não testado em iPhone de verdade.
+- **Status:** IMPLEMENTADO EM STAGING.
+- **Pode publicar:** ainda não.
 

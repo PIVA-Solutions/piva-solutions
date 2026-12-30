@@ -31,23 +31,11 @@ module.exports = {
   work: {
     title: "Trabalho real",
     cta: "Quer um projeto assim?",
-    more: "Ver projetos em São Paulo",
-    // Destaques: só clientes com o site publicado no endereço próprio.
-    featured: [
-      ["karen", "Portfólio de social media, com projetos de design e vídeos."],
-      ["rg", "Página de venda do programa de treino de Renan Guedes."]
-    ],
-    groups: [
-      { id: "homologacao", label: "Clientes em homologação", items: [
-        ["delicatto", "Site com agendamento"], ["dominari", "Site com agendamento"],
-        ["fmil", "Site institucional"], ["fabiano", "Página de captação"]] },
-      { id: "produtos", label: "Produtos PIVA em demonstração", items: [
-        ["piva-motors", "Plataforma para lojas de veículos"], ["agenda", "Agendamento online"]] }
-    ]
+    more: "Ver projetos em São Paulo"
   },
 
   how: {
-    title: "Como funciona",
+    title: "Como trabalhamos",
     steps: [
       ["Conversa", "Entendemos a necessidade antes de propor a solução."],
       ["Escopo", "O que será feito, prazo e investimento definidos antes de começar."],
@@ -58,12 +46,18 @@ module.exports = {
   trust: {
     title: "Por que confiar",
     about: "A PIVA Solutions é uma empresa de tecnologia de São Paulo que atende pequenos negócios em todo o Brasil. Comunicação direta, do primeiro contato à entrega.",
-    facts: [
-      "Domínio e hospedagem ficam no seu nome.",
-      "Em sites e landing pages, o código-fonte é entregue.",
-      "Você não precisa entender de tecnologia: a parte técnica é com a gente."
-    ]
+    faqTitle: "Perguntas frequentes"
   },
+
+  faq: [
+    ["Preciso estar em São Paulo para contratar a PIVA?", "Não. Atendemos todo o Brasil por WhatsApp, e-mail ou telefone. Em São Paulo, também podemos ir até a sua empresa ou combinar um local de encontro. Você envia os materiais, revisa as entregas por etapas e aprova a versão final online. Se a equipe estiver em outro fuso horário, combinamos os horários de contato."],
+    ["Preciso fornecer textos e fotos?", "Sim. As informações do seu negócio, como serviços, preços, contatos, fotos e materiais, vêm de você. A gente organiza, melhora a clareza e adapta para o site. Uma rodada de revisão textual está incluída e você aprova o conteúdo antes da publicação."],
+    ["Domínio e hospedagem ficam no meu nome?", "Sim. O domínio e a hospedagem ficam no seu nome e são pagos diretamente por você aos fornecedores. A PIVA ajuda na escolha, configuração e publicação."],
+    ["Eu recebo o código do meu site?", "Sim. Em sites e landing pages, o código-fonte está incluído por padrão e é entregue conforme as condições do projeto."],
+    ["Quem faz alterações depois da entrega?", "A PIVA pode fazer. Você envia o pedido para {email}, a gente avalia e envia um orçamento. Depois da aprovação, a alteração é executada conforme o novo escopo."],
+    ["Existe suporte depois da entrega?", "Se algo não funcionar como foi combinado no escopo, a PIVA avalia e corrige conforme as condições aplicáveis ao projeto. Novas alterações e evoluções são tratadas separadamente."],
+    ["Eu preciso entender de tecnologia?", "Você não precisa entender de tecnologia. A gente cuida da parte técnica e trabalha com as informações que você conhece melhor: as do seu negócio."]
+  ],
 
   contact: {
     title: "Vamos conversar sobre o seu projeto.",
@@ -98,7 +92,8 @@ module.exports = {
         { title: "Catálogo de produtos", text: "Todos os produtos PIVA em um só lugar.", href: "produtos.html#catalogo" }
       ]}
     ]},
-    { id: "processo", label: "Como funciona", href: "./#processo" }
+    { id: "processo", label: "Como trabalhamos", href: "./#processo" },
+    { id: "faq", label: "FAQ", href: "./#faq" }
   ],
 
   products: {

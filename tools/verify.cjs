@@ -14,18 +14,23 @@ for (const url of urls) {
   assert.doesNotMatch(doc.body.textContent, /Computer Performance/i, url);
   assert(!doc.querySelector('#performance, a[href$="#performance"], a[href*="Computer%20Performance"]'), url);
   if (name === '/') {
-    const shots = [...doc.querySelectorAll('.case__shot img')];
-    assert(shots.length > 0 && shots.length === doc.querySelectorAll('.case').length);
+    const shots = [...doc.querySelectorAll('.car__stage img')];
     assert.equal(new Set(shots.map(img => img.alt.trim())).size, shots.length, 'Descrições repetidas');
-    // Home enxuta: seis blocos, um título de cada, sem FAQ e sem o card do Fabiano.
+    // Home em seis blocos, com o carrossel aprovado dos projetos e o FAQ dentro do bloco de confiança.
     assert.deepEqual([...doc.querySelectorAll('main section[id]')].map(el => el.id), ['topo','solucoes','projetos','processo','confianca','contato']);
-    assert(!doc.getElementById('faq'));
-    assert(!/evento/i.test(doc.getElementById('proj-fabiano').closest('.case').textContent), 'O cartão do Fabiano não cita o evento');
-    assert.equal(doc.querySelectorAll('.case').length, 8, 'Os oito projetos');
-    assert.equal(doc.querySelectorAll('.cases:not(.cases--sm) .case').length, 2, 'Dois destaques, só clientes no ar');
+    assert(doc.querySelector('#confianca #faq .faq__item'), 'FAQ na home');
+    assert.equal(doc.querySelectorAll('.garage__track .car').length, 8, 'Os oito projetos no carrossel');
+    assert.deepEqual([...doc.querySelectorAll('.garage__filters [data-filter]')].map(b => b.dataset.filter), ['todos','clientes','produtos']);
+    for (const bay of doc.querySelectorAll('.bay')) {
+      assert(['clientes','produtos'].includes(bay.dataset.group), 'Grupo do projeto');
+      assert(bay.querySelector('.car__name') && bay.querySelector('.car__text') && bay.querySelector('.chip') && bay.querySelector('.car__links a[href^="https://"]'), 'Card completo');
+    }
+    assert.equal(doc.querySelectorAll('.garage__arrow').length, 2);
+    assert(!/evento/i.test(doc.getElementById('proj-fabiano').closest('.car').textContent), 'O cartão do Fabiano não cita o evento');
+    assert.deepEqual([...doc.querySelectorAll('.nav__list > li > :first-child')].map(e => e.textContent.trim()), ['Soluções','Produtos','Projetos','Como trabalhamos','FAQ'], 'Menu aprovado');
     assert(!doc.querySelector('.route, .route-col, .runctl'), 'Sem o P decorativo');
     assert.equal(doc.querySelectorAll('.rail .step').length, 3);
-    assert.equal(doc.querySelectorAll('main a[href^="mailto:"]').length, 1, 'E-mail só no contato');
+    assert.equal(doc.querySelectorAll('main a[href^="mailto:"]').length, 2, 'E-mail no contato e em uma resposta do FAQ');
     assert.equal(doc.querySelectorAll('main a[href*="instagram.com"]').length, 1, 'Instagram só no contato');
     assert(doc.querySelectorAll('main a.cta[href*="wa.me"]').length === 3, 'WhatsApp na abertura, depois dos projetos e no fechamento');
   }

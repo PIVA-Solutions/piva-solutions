@@ -143,29 +143,38 @@ module.exports = function layout(document) {
         st.demo ? h("a", Object.assign({ class: "more more--on", href: C.links.whatsappLua }, ext(C.links.whatsappLua)), st.demo, arrow(), h("span", { class: "sr-only", text: " no WhatsApp (abre em nova aba)" })) : null,
         h("a", { class: "more", href: st.href }, st.link, arrow())))))));
 
-    const proj = (id) => C.projects.items.find((x) => x.id === id);
-    const shot = (id, p) => h("div", { class: "case__shot" },
-      h("img", { src: "assets/projetos/" + id + "-desk.jpg", width: "1440", height: "900", alt: p.shots.desk, loading: "lazy", decoding: "async" }));
-    const name = (id, p, tag) => h(tag, { class: "case__name", id: "proj-" + id },
-      h("a", Object.assign({ href: p.url }, ext(p.url)), p.name, h("span", { class: "sr-only", text: " (abre o site em nova aba)" })));
+    // Portfólio: o carrossel aprovado da produção (filtros, setas, contador e card com computador e celular).
+    const groups = [["todos", "Todos"], ["clientes", "Clientes"], ["produtos", "Produtos PIVA"]];
+    const track = h("ul", { class: "garage__track", id: "garage-track", tabindex: "0", "aria-label": "Projetos (role para o lado)" },
+      C.projects.items.map((p) => h("li", { class: "bay", "data-group": p.group, "data-projeto": p.id },
+        h("article", { class: "car", "aria-labelledby": "proj-" + p.id },
+          h("div", { class: "car__stage" + (p.shots.mob ? "" : " car__stage--solo") },
+            h("div", { class: "car__screen" },
+              h("span", { class: "car__bar", "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("span", { class: "car__url", text: p.host })),
+              h("img", { src: "assets/projetos/" + p.id + "-desk.jpg", width: "1440", height: "900", alt: p.shots.desk, loading: "lazy", decoding: "async" })),
+            p.shots.mob && h("div", { class: "car__phone" }, h("img", { srcset: p.phoneSrcset, src: "assets/projetos/" + p.id + "-mob.jpg", width: "390", height: "844", alt: p.shots.mob, loading: "lazy", decoding: "async" }))),
+          h("div", { class: "car__info" },
+            h("p", { class: "car__meta" }, h("span", { class: "car__kind", text: p.kind }), h("span", { class: "chip " + ({ "No ar": "chip--live", "Em homologação": "chip--stage" }[p.status] || "chip--demo"), text: p.status })),
+            h("h3", { class: "car__name", id: "proj-" + p.id, text: p.name }),
+            h("p", { class: "car__text", text: p.text }),
+            h("p", { class: "car__links" },
+              h("a", Object.assign({ class: "link", href: p.url }, ext(p.url)), "Visitar", external(),
+                h("span", { class: "sr-only", text: " o site de " + p.name + " (abre em nova aba)" })),
+              p.more ? h("a", { class: "link link--muted", href: p.more }, "Conhecer o produto", arrow()) : null))))));
+    const filters = h("div", { class: "garage__filters", role: "group", "aria-label": "Filtrar projetos" },
+      groups.map(([id, lbl], i) => h("button", { class: "pill", type: "button", "data-filter": id, "aria-pressed": i === 0 ? "true" : "false", text: lbl })));
+    const prev = h("button", { class: "garage__arrow", type: "button", "aria-controls": "garage-track" }, icon(["M15 6l-6 6 6 6"]), h("span", { class: "sr-only", text: "Projeto anterior" }));
+    const next = h("button", { class: "garage__arrow", type: "button", "aria-controls": "garage-track" }, icon(["M9 6l6 6-6 6"]), h("span", { class: "sr-only", text: "Próximo projeto" }));
+    const count = h("p", { class: "garage__count", "aria-live": "polite" });
     const work = h("section", { class: "band work", id: "projetos", "aria-labelledby": "work-title", tabindex: "-1" },
-      h("div", { class: "wrap" },
+      h("div", { class: "wrap garage__head" },
         h("h2", { class: "h2", id: "work-title", text: W.title }),
-        h("ul", { class: "cases" }, W.featured.map(([id, line]) => {
-          const p = proj(id);
-          return h("li", { class: "case", "data-projeto": id }, shot(id, p), name(id, p, "h3"),
-            h("p", { class: "case__line" }, line, " ", h("span", { class: "case__status", text: p.status + "." })));
-        })),
-        W.groups.map((g) => h("div", { class: "shelf" },
-          h("h3", { class: "label", id: "shelf-" + g.id, text: g.label }),
-          h("ul", { class: "cases cases--sm", "aria-labelledby": "shelf-" + g.id }, g.items.map(([id, line]) => {
-            const p = proj(id);
-            return h("li", { class: "case case--sm", "data-projeto": id }, shot(id, p), name(id, p, "h4"), h("p", { class: "case__line", text: line }));
-          })))),
-        h("div", { class: "work__end" },
-          h("p", { class: "work__ask", text: W.cta }),
-          waCta(),
-          h("a", { class: "more", href: "criacao-de-sites/#sao-paulo" }, W.more, arrow()))));
+        h("div", { class: "garage__controls" }, filters, h("div", { class: "garage__nav" }, count, prev, next))),
+      h("div", { class: "garage__rail" }, track),
+      h("div", { class: "wrap work__end" },
+        h("p", { class: "work__ask", text: W.cta }),
+        waCta(),
+        h("a", { class: "more", href: "criacao-de-sites/#sao-paulo" }, W.more, arrow())));
 
     const how = h("section", { class: "band how", id: "processo", "aria-labelledby": "how-title", tabindex: "-1" },
       h("div", { class: "wrap" },
@@ -178,7 +187,15 @@ module.exports = function layout(document) {
     const trust = h("section", { class: "band trust", id: "confianca", "aria-labelledby": "trust-title", tabindex: "-1" },
       h("div", { class: "wrap trust__grid" },
         h("div", null, h("h2", { class: "h2", id: "trust-title", text: T.title }), h("p", { class: "trust__about", text: T.about })),
-        h("ul", { class: "trust__facts" }, T.facts.map((f) => h("li", null, check(), h("span", { text: f }))))));
+        h("div", { class: "faq", id: "faq", tabindex: "-1" },
+          h("h3", { class: "label", text: T.faqTitle }),
+          h("div", { class: "faq__sheet" }, C.faq.map(([q, a]) => {
+            const p = h("p");
+            const parts = a.split("{email}");
+            p.append(parts[0]);
+            if (parts.length > 1) p.append(h("a", { href: C.links.email, text: C.links.emailAddress }), parts[1]);
+            return h("details", { class: "faq__item" }, h("summary", null, h("span", { text: q }), h("span", { class: "faq__plus", "aria-hidden": "true" })), h("div", { class: "faq__a" }, p));
+          })))));
 
     const end = h("section", { class: "band end", id: "contato", "aria-labelledby": "contact-title", tabindex: "-1" },
       h("div", { class: "wrap" },
