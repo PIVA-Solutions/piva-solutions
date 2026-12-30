@@ -80,11 +80,17 @@
     const button = event.target.closest("a,button");
     if (!button) return;
     const area = button.closest(".pedido") ? "orcamento" : button.closest("header") ? "cabecalho" :
-      button.closest("footer") ? "rodape" : button.closest(".hero") ? "inicio" :
-      button.closest(".finish") ? "contato" : "conteudo";
+      button.closest("footer") ? "rodape" : button.closest(".fab") ? "flutuante" :
+      button.closest(".hero,.open") ? "inicio" : button.closest(".finish,.end") ? "contato" :
+      button.closest(".work") ? "projetos" : "conteudo";
+    const card = button.closest("[data-projeto]");
     if (["wa.me", "api.whatsapp.com", "web.whatsapp.com"].includes(button.hostname)) {
       send("whatsapp_click", { area, ...campaign });
-    } else if (button.matches(".btn,.header-cta,.link")) {
+    } else if (button.hostname === "instagram.com" || button.hostname === "www.instagram.com") {
+      send("instagram_click", { area });
+    } else if (card) {
+      send("projeto_click", { projeto: card.getAttribute("data-projeto") });
+    } else if (button.matches(".btn,.header-cta,.link,.cta,.more")) {
       const target = button.protocol === "mailto:" ? "email" :
         button.origin !== location.origin ? "externo" :
         ["#proposta", "#simulacao", "#tempo", "#exemplos", "#contato"].includes(button.hash) ? button.hash.slice(1) : "interno";

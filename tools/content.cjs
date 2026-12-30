@@ -15,7 +15,8 @@ module.exports = {
   hero: {
     title: "Criação de sites,",
     titleAccent: "sistemas e automações",
-    lead: "Do primeiro site ao sistema que move a operação. De São Paulo para todo o Brasil."
+    lead: "Tecnologia para negócios que precisam começar, organizar e evoluir.",
+    second: "Conhecer nossos projetos"
   },
 
   path: {
@@ -31,12 +32,17 @@ module.exports = {
     title: "Trabalho real",
     cta: "Quer um projeto assim?",
     more: "Ver projetos em São Paulo",
-    items: [
+    // Destaques: só clientes com o site publicado no endereço próprio.
+    featured: [
       ["karen", "Portfólio de social media, com projetos de design e vídeos."],
-      ["rg", "Página de venda do programa de treino de Renan Guedes."],
-      ["delicatto", "Depilação em Itaquera, São Paulo, com valores e agendamento no site."],
-      ["dominari", "Barbearia na Penha, em São Paulo, com agendamento no site."],
-      ["piva-motors", "Plataforma da PIVA para lojas de veículos: estoque, administração e dashboard."]
+      ["rg", "Página de venda do programa de treino de Renan Guedes."]
+    ],
+    groups: [
+      { id: "homologacao", label: "Clientes em homologação", items: [
+        ["delicatto", "Site com agendamento"], ["dominari", "Site com agendamento"],
+        ["fmil", "Site institucional"], ["fabiano", "Página de captação"]] },
+      { id: "produtos", label: "Produtos PIVA em demonstração", items: [
+        ["piva-motors", "Plataforma para lojas de veículos"], ["agenda", "Agendamento online"]] }
     ]
   },
 
@@ -46,8 +52,17 @@ module.exports = {
       ["Conversa", "Entendemos a necessidade antes de propor a solução."],
       ["Escopo", "O que será feito, prazo e investimento definidos antes de começar."],
       ["Entrega", "Você valida por etapas e recebe a solução pronta para usar."]
-    ],
-    about: "A PIVA Solutions é uma empresa de tecnologia de São Paulo que atende pequenos negócios em todo o Brasil. Comunicação direta, do primeiro contato à entrega."
+    ]
+  },
+
+  trust: {
+    title: "Por que confiar",
+    about: "A PIVA Solutions é uma empresa de tecnologia de São Paulo que atende pequenos negócios em todo o Brasil. Comunicação direta, do primeiro contato à entrega.",
+    facts: [
+      "Domínio e hospedagem ficam no seu nome.",
+      "Em sites e landing pages, o código-fonte é entregue.",
+      "Você não precisa entender de tecnologia: a parte técnica é com a gente."
+    ]
   },
 
   contact: {

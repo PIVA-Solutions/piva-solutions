@@ -17,9 +17,12 @@ for (const url of urls) {
     const shots = [...doc.querySelectorAll('.case__shot img')];
     assert(shots.length > 0 && shots.length === doc.querySelectorAll('.case').length);
     assert.equal(new Set(shots.map(img => img.alt.trim())).size, shots.length, 'Descrições repetidas');
-    // Home enxuta: cinco blocos, um título de cada, sem FAQ e sem o card do Fabiano.
-    assert.deepEqual([...doc.querySelectorAll('main section[id]')].map(el => el.id), ['topo','solucoes','projetos','processo','contato']);
-    assert(!doc.getElementById('proj-fabiano') && !doc.getElementById('faq'));
+    // Home enxuta: seis blocos, um título de cada, sem FAQ e sem o card do Fabiano.
+    assert.deepEqual([...doc.querySelectorAll('main section[id]')].map(el => el.id), ['topo','solucoes','projetos','processo','confianca','contato']);
+    assert(!doc.getElementById('faq'));
+    assert(!/evento/i.test(doc.getElementById('proj-fabiano').closest('.case').textContent), 'O cartão do Fabiano não cita o evento');
+    assert.equal(doc.querySelectorAll('.case').length, 8, 'Os oito projetos');
+    assert.equal(doc.querySelectorAll('.cases:not(.cases--sm) .case').length, 2, 'Dois destaques, só clientes no ar');
     assert.equal(doc.querySelectorAll('.route .node').length, doc.querySelectorAll('.step').length);
     assert.equal(doc.querySelectorAll('main a[href^="mailto:"]').length, 1, 'E-mail só no contato');
     assert.equal(doc.querySelectorAll('main a[href*="instagram.com"]').length, 1, 'Instagram só no contato');

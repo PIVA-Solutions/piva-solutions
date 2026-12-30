@@ -33,6 +33,9 @@ module.exports = function layout(document) {
   }
   const WA = ["M7.9 20A9 9 0 1 0 4 16.1L2 22Z", "M9.5 8.6c.3-.7.6-.7.9-.7h.6c.2 0 .4.1.5.4l.8 1.8c.1.2 0 .5-.1.6l-.6.7c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6 0l.7-.6c.2-.1.4-.2.6-.1l1.8.8c.3.1.4.3.4.5v.6c0 .3 0 .6-.7.9-.6.3-1.6.5-3.2-.3a9.6 9.6 0 0 1-4.2-4.2c-.8-1.6-.6-2.6-.3-3.2z"];
   const IG = ["M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z", "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z", "M17.5 6.5h.01"];
+  // Marca do WhatsApp em traço cheio, para o botão ser reconhecido de imediato.
+  const WA_MARK = "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.889 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
+  const waMark = () => icon([WA_MARK], "ico ico--fill");
   const arrow = () => icon(["M4 12h15M13 6l6 6-6 6"], "ico ico--arrow");
   const external = () => icon(["M7 17 17 7M9 7h8v8"], "ico ico--ext");
   const chevron = () => icon(["M6 9l6 6 6-6"], "ico ico--chev");
@@ -155,7 +158,7 @@ module.exports = function layout(document) {
     const open = h("section", { class: "open", id: "topo", "aria-labelledby": "hero-title" },
       h("h1", { class: "open__title", id: "hero-title" }, H.title, " ", H.titleAccent),
       h("p", { class: "open__lead", text: H.lead }),
-      waCta());
+      h("div", { class: "open__actions" }, waCta(), h("a", { class: "more", href: "#projetos" }, H.second, arrow())));
 
     const steps = h("section", { class: "path", id: "solucoes", "aria-labelledby": "path-title", tabindex: "-1" },
       h("h2", { class: "label", id: "path-title", text: P.title }),
@@ -166,18 +169,25 @@ module.exports = function layout(document) {
         st.demo ? h("a", Object.assign({ class: "more more--on", href: C.links.whatsappLua }, ext(C.links.whatsappLua)), st.demo, arrow(), h("span", { class: "sr-only", text: " no WhatsApp (abre em nova aba)" })) : null,
         h("a", { class: "more", href: st.href }, st.link, arrow())))));
 
+    const proj = (id) => C.projects.items.find((x) => x.id === id);
+    const shot = (id, p) => h("div", { class: "case__shot" },
+      h("img", { src: "assets/projetos/" + id + "-desk.jpg", width: "1440", height: "900", alt: p.shots.desk, loading: "lazy", decoding: "async" }));
+    const name = (id, p, tag) => h(tag, { class: "case__name", id: "proj-" + id },
+      h("a", Object.assign({ href: p.url }, ext(p.url)), p.name, h("span", { class: "sr-only", text: " (abre o site em nova aba)" })));
     const work = h("section", { class: "band work", id: "projetos", "aria-labelledby": "work-title", tabindex: "-1" },
       h("div", { class: "wrap" },
         h("h2", { class: "h2", id: "work-title", text: W.title }),
-        h("ul", { class: "cases" }, W.items.map(([id, line]) => {
-          const p = C.projects.items.find((x) => x.id === id);
-          return h("li", { class: "case" },
-            h("div", { class: "case__shot" },
-              h("img", { src: "assets/projetos/" + id + "-desk.jpg", width: "1440", height: "900", alt: p.shots.desk, loading: "lazy", decoding: "async" })),
-            h("h3", { class: "case__name", id: "proj-" + id },
-              h("a", Object.assign({ href: p.url }, ext(p.url)), p.name, h("span", { class: "sr-only", text: " (abre o site em nova aba)" }))),
+        h("ul", { class: "cases" }, W.featured.map(([id, line]) => {
+          const p = proj(id);
+          return h("li", { class: "case", "data-projeto": id }, shot(id, p), name(id, p, "h3"),
             h("p", { class: "case__line" }, line, " ", h("span", { class: "case__status", text: p.status + "." })));
         })),
+        W.groups.map((g) => h("div", { class: "shelf" },
+          h("h3", { class: "label", id: "shelf-" + g.id, text: g.label }),
+          h("ul", { class: "cases cases--sm", "aria-labelledby": "shelf-" + g.id }, g.items.map(([id, line]) => {
+            const p = proj(id);
+            return h("li", { class: "case case--sm", "data-projeto": id }, shot(id, p), name(id, p, "h4"), h("p", { class: "case__line", text: line }));
+          })))),
         h("div", { class: "work__end" },
           h("p", { class: "work__ask", text: W.cta }),
           waCta(),
@@ -188,8 +198,13 @@ module.exports = function layout(document) {
         h("h2", { class: "h2", id: "how-title", text: O.title }),
         h("ol", { class: "how__steps" }, O.steps.map(([t, d], i) => h("li", null,
           h("span", { class: "step__no", "aria-hidden": "true", text: "0" + (i + 1) }),
-          h("h3", { class: "how__title", text: t }), h("p", { text: d })))),
-        h("p", { class: "how__about", text: O.about })));
+          h("h3", { class: "how__title", text: t }), h("p", { text: d }))))));
+
+    const T = C.trust;
+    const trust = h("section", { class: "band trust", id: "confianca", "aria-labelledby": "trust-title", tabindex: "-1" },
+      h("div", { class: "wrap trust__grid" },
+        h("div", null, h("h2", { class: "h2", id: "trust-title", text: T.title }), h("p", { class: "trust__about", text: T.about })),
+        h("ul", { class: "trust__facts" }, T.facts.map((f) => h("li", null, check(), h("span", { text: f }))))));
 
     const end = h("section", { class: "band end", id: "contato", "aria-labelledby": "contact-title", tabindex: "-1" },
       h("div", { class: "wrap" },
@@ -198,14 +213,14 @@ module.exports = function layout(document) {
         waCta(),
         h("p", { class: "end__alt" },
           h("a", { href: C.links.email }, "Enviar e-mail", h("span", { class: "sr-only", text: " para " + C.links.emailAddress })),
-          h("a", Object.assign({ href: C.links.instagram }, ext(C.links.instagram)), "Instagram", h("span", { class: "sr-only", text: " da PIVA, @pivasolutionss (abre em nova aba)" })))));
+          h("a", Object.assign({ href: C.links.instagram }, ext(C.links.instagram)), icon(IG), "Instagram @pivasolutionss", h("span", { class: "sr-only", text: " (abre em nova aba)" })))));
 
-    return [h("div", { class: "wrap story" }, open, route(P.steps), steps), work, how, end];
+    return [h("div", { class: "wrap story" }, open, route(P.steps), steps), work, how, trust, end];
   }
 
   // Botão flutuante do WhatsApp: o script só o mostra depois da abertura da página.
   function fab() {
-    return h("a", Object.assign({ class: "fab", href: C.links.whatsapp, "aria-label": "Falar com a PIVA no WhatsApp" }, ext(C.links.whatsapp)), icon(WA));
+    return h("a", Object.assign({ class: "fab", href: C.links.whatsapp, "aria-label": "Falar com a PIVA no WhatsApp" }, ext(C.links.whatsapp)), waMark());
   }
 
   function contact() {
@@ -221,7 +236,7 @@ module.exports = function layout(document) {
   }
 
   function footer() {
-    const ch = (href, lbl, title, paths) => h("li", null, h("a", Object.assign({ class: "channel lg-target", href, "aria-label": lbl, title }, ext(href)), icon(paths)));
+    const ch = (href, lbl, title, paths) => h("li", null, h("a", Object.assign({ class: "channel lg-target", href, "aria-label": lbl, title }, ext(href)), paths === WA ? waMark() : icon(paths)));
     return h("footer", { class: "site-footer" },
       h("div", { class: "wrap site-footer__grid" },
         h("div", null,
